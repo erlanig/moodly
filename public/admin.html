@@ -7,525 +7,1506 @@
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
 <link rel="shortcut icon" href="favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
-<title>Moodly Admin Dashboard</title>
+<title>Moodly Admin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --p1: #ff2d55;
-    --p2: #ff5e8a;
-    --grad: linear-gradient(135deg, #ff5e8a 0%, #ff2d55 100%);
-    --gl: linear-gradient(135deg, #fff0f4, #ffe3eb);
-    --white: #fff;
-    --bg: #fff5f8;
-    --text: #260c18;
-    --text2: #5c2037;
-    --muted: #a67385;
-    --border: #fedbe4;
+    --bg: #ffffff;
+    --surface: #f5f5f7;
+    --surface-hover: #ededf0;
     --card: #ffffff;
-    --mens: #ff4b72;
-    --foll: #f59e0b;
-    --ovul: #a855f7;
-    --lute: #3b82f6;
-    --r: 18px;
-  }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", sans-serif;
-    background: #1c0912; color: var(--text);
-    min-height: 100vh;
-  }
-
-  /* ── HEADER ── */
-  .admin-hd {
-    background: linear-gradient(135deg, #260815 0%, #3d1024 100%);
-    border-bottom: 1px solid rgba(255, 45, 85, 0.2);
-    padding: 16px 28px;
-    display: flex; align-items: center; justify-content: space-between;
-    position: sticky; top: 0; z-index: 100;
-  }
-  .admin-hd-left { display: flex; align-items: center; gap: 14px; }
-  .admin-logo {
-    width: 42px; height: 42px; background: var(--grad);
-    border-radius: 14px; display: flex; align-items: center; justify-content: center;
-    font-size: 22px; box-shadow: 0 6px 18px rgba(255, 45, 85, 0.35);
-  }
-  .admin-title { font-size: 20px; font-weight: 800; color: #fff; letter-spacing: -.02em; }
-  .admin-sub { font-size: 11px; color: rgba(255,255,255,.6); margin-top: 1px; }
-
-  /* ── TOP NAV TABS ── */
-  .admin-nav {
-    display: flex; gap: 6px; background: rgba(255,255,255,.06);
-    padding: 4px; border-radius: 12px; border: 1px solid rgba(255,255,255,.1);
-  }
-  .admin-nav-btn {
-    background: transparent; border: none; padding: 8px 16px;
-    border-radius: 8px; font-family: inherit; font-size: 12px; font-weight: 700;
-    color: rgba(255,255,255,.7); cursor: pointer; transition: all .15s;
-    display: flex; align-items: center; gap: 6px;
-  }
-  .admin-nav-btn.active {
-    background: var(--grad); color: #fff;
-    box-shadow: 0 4px 12px rgba(255, 45, 85, 0.3);
+    --label: #1d1d1f;
+    --label-2: #6e6e73;
+    --label-3: #86868b;
+    --border: rgba(0, 0, 0, 0.08);
+    --border-strong: rgba(0, 0, 0, 0.14);
+    --accent: #ff2d55;
+    --accent-hover: #e0244a;
+    --accent-soft: rgba(255, 45, 85, 0.08);
+    --green: #34c759;
+    --red: #ff3b30;
+    --orange: #ff9500;
+    --blue: #007aff;
+    --purple: #af52de;
+    --r-sm: 10px;
+    --r-md: 14px;
+    --r-lg: 18px;
+    --sidebar-w: 236px;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Plus Jakarta Sans", sans-serif;
   }
 
-  /* ── MAIN LAYOUT ── */
-  .admin-body { display: flex; height: calc(100vh - 75px); }
-
-  /* ── SIDEBAR ── */
-  .sidebar {
-    width: 300px; flex-shrink: 0;
-    background: #15050e; border-right: 1px solid rgba(255,255,255,.08);
-    display: flex; flex-direction: column;
-  }
-  .sidebar-top { padding: 16px 14px 10px; border-bottom: 1px solid rgba(255,255,255,.06); }
-  .sidebar-search {
-    width: 100%; padding: 10px 12px; border-radius: 10px;
-    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
-    color: #fff; font-family: inherit; font-size: 12px; outline: none;
-  }
-  .sidebar-list { flex: 1; overflow-y: auto; padding: 12px 10px; }
-  .user-item {
-    display: flex; align-items: center; gap: 10px;
-    padding: 10px 12px; border-radius: 12px;
-    cursor: pointer; transition: background .14s;
-    margin-bottom: 4px; border: 1px solid transparent;
-  }
-  .user-item:hover { background: rgba(255,255,255,.05); }
-  .user-item.active { background: rgba(255,45,85,.15); border-color: rgba(255,45,85,.35); }
-  .user-avatar {
-    width: 36px; height: 36px; border-radius: 10px;
-    background: var(--grad); display: flex; align-items: center;
-    justify-content: center; font-size: 15px; flex-shrink: 0;
-    font-weight: 800; color: #fff;
-  }
-  .user-info { flex: 1; min-width: 0; }
-  .user-name { font-size: 13px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .user-meta { font-size: 11px; color: rgba(255,255,255,.45); margin-top: 2px; }
-  .user-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--p1); flex-shrink: 0; }
-
-  /* ── MAIN CONTENT PANELS ── */
-  .main-panel { flex: 1; overflow-y: auto; background: var(--bg); padding: 24px 28px; }
-  .admin-view { display: none; }
-  .admin-view.active { display: block; }
-
-  /* ── CARDS & GRIDS ── */
-  .card-box {
-    background: #ffffff; border-radius: 20px;
-    border: 1.5px solid var(--border); padding: 20px 22px;
-    box-shadow: 0 4px 20px rgba(255, 45, 85, 0.05); margin-bottom: 20px;
-  }
-  .card-title {
-    font-size: 16px; font-weight: 800; color: var(--text);
-    display: flex; align-items: center; gap: 8px; margin-bottom: 14px;
-  }
-  .card-desc { font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 16px; }
-
-  /* ── STATS ROW ── */
-  .stat-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 16px; margin-bottom: 22px;
-  }
-  .stat-card {
-    background: #fff; border-radius: 18px; border: 1.5px solid var(--border);
-    padding: 18px; display: flex; align-items: center; gap: 14px;
-    box-shadow: 0 4px 16px rgba(255, 45, 85, 0.04);
-  }
-  .stat-ic {
-    width: 44px; height: 44px; border-radius: 14px;
-    background: var(--gl); color: var(--p1);
-    display: flex; align-items: center; justify-content: center; font-size: 20px;
-  }
-  .stat-val { font-size: 22px; font-weight: 800; color: var(--text); line-height: 1.1; }
-  .stat-lbl { font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 2px; text-transform: uppercase; }
-
-  /* ── PASSCODE FORM ── */
-  .passcode-setting-box {
-    max-width: 500px; background: #fff; border-radius: 24px;
-    border: 1.5px solid var(--border); padding: 28px 24px;
-    box-shadow: 0 10px 30px rgba(255, 45, 85, 0.08);
-  }
-  .pc-display-big {
-    font-size: 38px; font-weight: 800; letter-spacing: 8px;
-    color: var(--p1); background: var(--gl);
-    border: 2px dashed #ffb3c6; border-radius: 16px;
-    padding: 16px; text-align: center; margin: 16px 0;
-  }
-  .input-label { font-size: 12px; font-weight: 700; color: var(--text2); margin-bottom: 6px; display: block; }
-  .admin-input {
-    width: 100%; padding: 13px 16px; border-radius: 14px;
-    border: 1.5px solid var(--border); background: var(--bg);
-    font-family: inherit; font-size: 15px; font-weight: 700;
-    color: var(--text); outline: none; margin-bottom: 14px;
-  }
-  .admin-btn {
-    padding: 13px 22px; border-radius: 14px; border: none;
-    background: var(--grad); color: #fff; font-family: inherit;
-    font-size: 13px; font-weight: 800; cursor: pointer;
-    box-shadow: 0 6px 18px rgba(255, 45, 85, 0.25);
-    display: inline-flex; align-items: center; gap: 8px;
-    transition: transform .12s;
-  }
-  .admin-btn:active { transform: scale(0.97); }
-  .admin-btn.secondary {
-    background: #fff; border: 1.5px solid var(--border);
-    color: var(--text2); box-shadow: none;
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
   }
 
-  /* ── TABLE ── */
-  .admin-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-  .admin-table th {
-    text-align: left; padding: 10px 14px; background: var(--bg);
-    color: var(--muted); font-weight: 700; border-bottom: 1px solid var(--border);
-  }
-  .admin-table td {
-    padding: 12px 14px; border-bottom: 1px solid var(--border);
-    color: var(--text);
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--label);
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
-  /* ── AUTH MODAL ── */
+  button, a[href], select, input[type="checkbox"], label[for] {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    background: var(--surface);
+    padding: 2px 6px;
+    border-radius: 6px;
+    color: var(--label);
+  }
+
+  /* ── AUTH GATE (CLEAN WHITE iOS LOCK SCREEN) ── */
   #admin-auth-gate {
-    position: fixed; inset: 0; z-index: 99999;
-    background: #14040d; display: flex; align-items: center; justify-content: center; padding: 20px;
-  }
-  .auth-card {
-    background: #200814; border: 1.5px solid rgba(255, 45, 85, 0.3);
-    border-radius: 24px; padding: 32px 28px; width: 100%; max-width: 360px;
-    text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-  }
-  .auth-logo {
-    width: 60px; height: 60px; border-radius: 18px; background: var(--grad);
-    display: inline-flex; align-items: center; justify-content: center;
-    font-size: 28px; margin-bottom: 14px;
-  }
-  .auth-title { font-size: 19px; font-weight: 800; color: #fff; margin-bottom: 6px; }
-  .auth-sub { font-size: 12px; color: rgba(255,255,255,0.6); margin-bottom: 20px; }
-  .auth-input {
-    width: 100%; padding: 13px 16px; border-radius: 14px;
-    background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.15);
-    color: #fff; font-family: inherit; font-size: 14px; outline: none;
-    margin-bottom: 16px; text-align: center;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
   }
 
-  /* ── CYCLE & PERIOD TRACKING STYLES ── */
-  .phase-badge {
-    display: inline-flex; align-items: center; gap: 5px;
-    padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  .auth-card {
+    width: 100%;
+    max-width: 340px;
+    text-align: center;
   }
-  .phase-badge.mens { background: rgba(255, 75, 114, 0.12); color: #ff2d55; border: 1px solid rgba(255, 75, 114, 0.28); }
-  .phase-badge.foll { background: rgba(245, 158, 11, 0.12); color: #d97706; border: 1px solid rgba(245, 158, 11, 0.28); }
-  .phase-badge.ovul { background: rgba(168, 85, 247, 0.12); color: #9333ea; border: 1px solid rgba(168, 85, 247, 0.28); }
-  .phase-badge.lute { background: rgba(59, 130, 246, 0.12); color: #2563eb; border: 1px solid rgba(59, 130, 246, 0.28); }
-  .phase-badge.none { background: rgba(142, 142, 147, 0.12); color: #8e8e93; border: 1px solid rgba(142, 142, 147, 0.28); }
+
+  .auth-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: var(--surface);
+    color: var(--label);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+
+  .auth-brand {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--label);
+    margin-bottom: 6px;
+  }
+
+  .auth-brand span {
+    color: var(--accent);
+  }
+
+  .auth-sub {
+    font-size: 13px;
+    color: var(--label-2);
+    margin-bottom: 24px;
+  }
+
+  .auth-field {
+    text-align: left;
+    margin-bottom: 12px;
+  }
+
+  .auth-input {
+    width: 100%;
+    height: 44px;
+    padding: 0 14px;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--label);
+    font-family: inherit;
+    font-size: 14px;
+    text-align: center;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .auth-input:focus {
+    background: var(--bg);
+    border-color: var(--accent);
+  }
+
+  .auth-err {
+    color: var(--red);
+    font-size: 12.5px;
+    font-weight: 500;
+    margin-top: 12px;
+    display: none;
+  }
+
+  /* ── APP SHELL (iOS / iPadOS SPLIT SIDEBAR) ── */
+  .app-shell {
+    display: flex;
+    min-height: 100vh;
+    background: var(--bg);
+  }
+
+  /* Left Navigation Rail */
+  .nav-sidebar {
+    width: var(--sidebar-w);
+    flex-shrink: 0;
+    background: #fbfbfd;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    z-index: 200;
+  }
+
+  .nav-brand {
+    padding: 20px 18px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand-wordmark {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--label);
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .brand-wordmark b {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .brand-tag {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--label-2);
+    background: var(--surface);
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+
+  .nav-close-btn {
+    display: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    color: var(--label-2);
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-close-btn:hover {
+    background: var(--surface);
+    color: var(--label);
+  }
+
+  .nav-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 4px 10px 16px;
+  }
+
+  .nav-group-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--label-3);
+    padding: 14px 10px 6px;
+  }
+
+  .admin-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .admin-nav-btn {
+    width: 100%;
+    min-height: 38px;
+    padding: 8px 10px;
+    border: none;
+    border-radius: var(--r-sm);
+    background: transparent;
+    color: var(--label-2);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    transition: background 0.14s, color 0.14s;
+  }
+
+  .admin-nav-btn svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    stroke: currentColor;
+    opacity: 0.78;
+  }
+
+  .admin-nav-btn:hover {
+    background: var(--surface);
+    color: var(--label);
+  }
+
+  .admin-nav-btn.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .admin-nav-btn.active svg {
+    opacity: 1;
+  }
+
+  .nav-footer {
+    padding: 12px 10px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .nav-footer-link {
+    width: 100%;
+    min-height: 36px;
+    padding: 7px 10px;
+    border-radius: var(--r-sm);
+    border: none;
+    background: transparent;
+    color: var(--label-2);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    transition: background 0.14s, color 0.14s;
+  }
+
+  .nav-footer-link:hover {
+    background: var(--surface);
+    color: var(--label);
+  }
+
+  .nav-footer-link.danger:hover {
+    background: rgba(255, 59, 48, 0.08);
+    color: var(--red);
+  }
+
+  /* Mobile Header (hidden on desktop) */
+  .mobile-topbar {
+    display: none;
+    position: sticky;
+    top: 0;
+    z-index: 150;
+    height: 54px;
+    padding: 0 14px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .mobile-menu-btn {
+    width: 44px;
+    height: 44px;
+    margin-left: -8px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--label);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--label);
+  }
+
+  .nav-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 180;
+    background: rgba(0, 0, 0, 0.25);
+  }
+
+  .nav-backdrop.show {
+    display: block;
+  }
+
+  /* ── MAIN WORKSPACE ── */
+  .main-wrap {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+  }
+
+  .main-panel {
+    flex: 1;
+    padding: 28px 34px 48px;
+    max-width: 1180px;
+    width: 100%;
+  }
+
+  .admin-view {
+    display: none;
+  }
+
+  .admin-view.active {
+    display: block;
+  }
+
+  .page-hd {
+    margin-bottom: 24px;
+  }
+
+  .page-title {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--label);
+    line-height: 1.2;
+  }
+
+  .page-sub {
+    font-size: 13.5px;
+    color: var(--label-2);
+    margin-top: 4px;
+  }
+
+  /* ── USERS MASTER-DETAIL LAYOUT ── */
+  .users-split {
+    display: grid;
+    grid-template-columns: 272px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .user-list-pane {
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    background: var(--bg);
+    overflow: hidden;
+    position: sticky;
+    top: 24px;
+  }
+
+  .search-wrap {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .search-wrap svg {
+    position: absolute;
+    left: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 15px;
+    height: 15px;
+    color: var(--label-3);
+    pointer-events: none;
+  }
+
+  .sidebar-search {
+    width: 100%;
+    height: 36px;
+    padding: 0 12px 0 34px;
+    border-radius: 9px;
+    border: none;
+    background: var(--surface);
+    color: var(--label);
+    font-family: inherit;
+    font-size: 13px;
+  }
+
+  .sidebar-search::placeholder {
+    color: var(--label-3);
+  }
+
+  .sidebar-list {
+    max-height: calc(100vh - 190px);
+    overflow-y: auto;
+    padding: 6px;
+  }
+
+  .user-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: var(--r-sm);
+    border: none;
+    background: transparent;
+    text-align: left;
+    font-family: inherit;
+    transition: background 0.14s;
+  }
+
+  .user-item:hover {
+    background: var(--surface);
+  }
+
+  .user-item.active {
+    background: var(--accent-soft);
+  }
+
+  .user-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--label);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .user-item.active .user-avatar {
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  .user-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .user-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--label);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .user-meta {
+    font-size: 12px;
+    color: var(--label-2);
+    margin-top: 1px;
+  }
+
+  .user-phase-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .user-phase-dot.mens { background: var(--accent); }
+  .user-phase-dot.foll { background: var(--orange); }
+  .user-phase-dot.ovul { background: var(--purple); }
+  .user-phase-dot.lute { background: var(--blue); }
+  .user-phase-dot.none { background: transparent; }
+
+  /* ── CARDS & SECTIONS (FLAT WHITE + HAIRLINE BORDER) ── */
+  .card-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 20px 22px;
+    margin-bottom: 18px;
+  }
+
+  .card-hd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .card-title {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--label);
+    letter-spacing: -0.01em;
+  }
+
+  .card-desc {
+    font-size: 13px;
+    color: var(--label-2);
+    line-height: 1.5;
+    margin-top: 3px;
+  }
+
+  /* ── METRIC STRIP (CLEAN iOS GROUPED STATS) ── */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border-radius: var(--r-md);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .stat-lbl {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--label-2);
+  }
+
+  .stat-val {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--label);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+  }
+
+  /* ── FORM CONTROLS & BUTTONS ── */
+  .form-card {
+    max-width: 560px;
+  }
+
+  .field-group {
+    margin-bottom: 16px;
+  }
+
+  .input-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--label);
+    margin-bottom: 6px;
+  }
+
+  .field-hint {
+    font-size: 12px;
+    color: var(--label-2);
+    margin-top: 5px;
+  }
+
+  .field-hint a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .field-hint a:hover {
+    text-decoration: underline;
+  }
+
+  .admin-input {
+    width: 100%;
+    height: 42px;
+    padding: 0 13px;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--label);
+    transition: border-color 0.15s;
+  }
+
+  .admin-input:focus {
+    border-color: var(--accent);
+  }
+
+  .admin-select {
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--label);
+  }
+
+  /* Passcode Big Display */
+  .pc-display-big {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    font-variant-numeric: tabular-nums;
+    color: var(--label);
+    background: var(--surface);
+    border-radius: var(--r-md);
+    padding: 18px 16px 18px calc(16px + 0.28em);
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  /* Native iOS Toggle Switch Row */
+  .ios-switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border-radius: var(--r-md);
+    margin-bottom: 20px;
+  }
+
+  .ios-switch-label {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--label);
+  }
+
+  .ios-switch {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 48px;
+    height: 28px;
+    border-radius: 999px;
+    background: #d1d1d6;
+    position: relative;
+    flex-shrink: 0;
+    transition: background 0.2s ease;
+  }
+
+  .ios-switch::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease;
+  }
+
+  .ios-switch:checked {
+    background: var(--green);
+  }
+
+  .ios-switch:checked::after {
+    transform: translateX(20px);
+  }
+
+  /* Buttons */
+  .btn-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .admin-btn {
+    min-height: 40px;
+    padding: 0 18px;
+    border-radius: var(--r-sm);
+    border: none;
+    background: var(--accent);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: background 0.14s, transform 0.1s;
+  }
+
+  .admin-btn:hover {
+    background: var(--accent-hover);
+  }
+
+  .admin-btn:active {
+    transform: scale(0.98);
+  }
+
+  .admin-btn.secondary {
+    background: var(--surface);
+    color: var(--label);
+  }
+
+  .admin-btn.secondary:hover {
+    background: var(--surface-hover);
+  }
+
+  .admin-btn.sm {
+    min-height: 32px;
+    padding: 0 12px;
+    font-size: 12.5px;
+    border-radius: 8px;
+  }
+
+  .status-msg {
+    margin-top: 14px;
+    font-size: 13px;
+    font-weight: 500;
+    display: none;
+  }
+
+  /* ── TABLES ── */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .admin-table th {
+    text-align: left;
+    padding: 10px 12px;
+    color: var(--label-2);
+    font-size: 12px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .admin-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--label);
+    vertical-align: middle;
+  }
+
+  .admin-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .admin-table tbody tr:hover td {
+    background: #fafafa;
+  }
+
+  /* ── BADGES & PILLS (QUIET iOS SYSTEM TINTS) ── */
+  .phase-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .phase-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .phase-badge.mens { background: rgba(255, 45, 85, 0.10); color: #c8193c; }
+  .phase-badge.mens .phase-dot { background: var(--accent); }
+
+  .phase-badge.foll { background: rgba(255, 149, 0, 0.12); color: #9a5700; }
+  .phase-badge.foll .phase-dot { background: var(--orange); }
+
+  .phase-badge.ovul { background: rgba(175, 82, 222, 0.12); color: #7e22ce; }
+  .phase-badge.ovul .phase-dot { background: var(--purple); }
+
+  .phase-badge.lute { background: rgba(0, 122, 255, 0.10); color: #0055b3; }
+  .phase-badge.lute .phase-dot { background: var(--blue); }
+
+  .phase-badge.none { background: var(--surface); color: var(--label-2); }
+  .phase-badge.none .phase-dot { background: var(--label-3); }
 
   .status-pill {
-    display: inline-block; padding: 3px 8px; border-radius: 6px;
-    font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
   }
-  .status-pill.active { background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; }
-  .status-pill.done { background: #dcfce7; color: #16a34a; border: 1px solid #86efac; }
 
-  .cycle-phase-card {
-    background: linear-gradient(135deg, #ffffff 0%, #fff7fa 100%);
-    border-radius: 18px; border: 1.5px solid var(--border); padding: 18px 20px;
-    margin-bottom: 20px; box-shadow: 0 4px 16px rgba(255, 45, 85, 0.04);
-  }
-  .cycle-phase-header {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 12px; flex-wrap: wrap; gap: 10px;
-  }
+  .status-pill.active { background: rgba(255, 45, 85, 0.10); color: #c8193c; }
+  .status-pill.done { background: rgba(52, 199, 89, 0.12); color: #197a32; }
 
   .flow-badge {
-    display: inline-block; padding: 2px 8px; border-radius: 999px;
-    font-size: 10.5px; font-weight: 700;
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 500;
+    background: var(--surface);
+    color: var(--label);
   }
-  .flow-deras { background: #fee2e2; color: #b91c1c; }
-  .flow-sedang { background: #ffedd5; color: #c2410c; }
-  .flow-sedikit { background: #fef3c7; color: #b45309; }
-  .flow-bercak { background: #f3e8ff; color: #7e22ce; }
+
+  .flow-deras { background: rgba(255, 59, 48, 0.12); color: #b91c1c; }
+  .flow-sedang { background: rgba(255, 149, 0, 0.14); color: #9a5700; }
+  .flow-sedikit { background: rgba(255, 204, 0, 0.18); color: #854d0e; }
+  .flow-bercak { background: rgba(175, 82, 222, 0.12); color: #7e22ce; }
 
   .symptom-tag {
-    display: inline-block; padding: 2px 8px; border-radius: 6px;
-    background: rgba(255, 45, 85, 0.08); color: var(--text2);
-    font-size: 10.5px; font-weight: 600; margin: 2px;
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--label-2);
+    font-size: 11.5px;
+    font-weight: 500;
+    margin: 2px 3px 2px 0;
   }
 
-  /* ── ADMIN MODAL (DETAIL LOG HARIAN PERIODE) ── */
+  /* Cycle Summary Box */
+  .cycle-summary {
+    background: var(--surface);
+    border-radius: var(--r-md);
+    padding: 16px 18px;
+    margin-bottom: 18px;
+  }
+
+  .cycle-summary-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .cycle-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .meta-k {
+    font-size: 11.5px;
+    color: var(--label-2);
+  }
+
+  .meta-v {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--label);
+    margin-top: 2px;
+  }
+
+  /* Empty State */
+  .empty-state {
+    text-align: center;
+    padding: 56px 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    background: var(--bg);
+  }
+
+  .empty-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--label-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+
+  .empty-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--label);
+  }
+
+  .empty-sub {
+    font-size: 13px;
+    color: var(--label-2);
+    margin-top: 4px;
+    max-width: 340px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* RSVP Box */
+  .rsvp-box {
+    background: var(--surface);
+    border-radius: var(--r-md);
+    padding: 18px;
+    margin: 16px 0 18px;
+  }
+
+  .rsvp-k {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--label-2);
+    margin-bottom: 6px;
+  }
+
+  .rsvp-v {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--label);
+    margin-bottom: 6px;
+  }
+
+  .rsvp-meta {
+    font-size: 13px;
+    color: var(--label-2);
+    line-height: 1.55;
+  }
+
+  /* Analytics Bars */
+  .mood-bar-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .mood-bar-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+  }
+
+  .mood-bar-track {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .mood-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--accent);
+  }
+
+  /* Filter Toolbar */
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .toolbar .admin-input {
+    height: 36px;
+    width: 210px;
+    font-size: 13px;
+  }
+
+  /* ── MODAL (iOS SHEET) ── */
   .admin-modal-overlay {
-    position: fixed; inset: 0; z-index: 10000;
-    background: rgba(18, 5, 12, 0.65);
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    display: none; align-items: center; justify-content: center; padding: 20px;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.32);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
   }
-  .admin-modal-overlay.show { display: flex; }
-  .admin-modal-box {
-    background: #ffffff; border-radius: 22px; max-width: 620px; width: 100%;
-    max-height: 85vh; overflow-y: auto; padding: 24px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); border: 1.5px solid var(--border);
-  }
-  .admin-modal-hd {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
-  }
-  .admin-modal-title { font-size: 17px; font-weight: 800; color: var(--text); }
-  .admin-modal-close {
-    width: 32px; height: 32px; border-radius: 50%;
-    background: rgba(0, 0, 0, 0.05); border: none;
-    cursor: pointer; display: flex; align-items: center; justify-content: center;
-    color: #666; font-size: 16px; font-weight: 700;
-  }
-  .admin-modal-close:hover { background: rgba(0,0,0,0.1); }
 
+  .admin-modal-overlay.show {
+    display: flex;
+  }
+
+  .admin-modal-box {
+    background: var(--bg);
+    border-radius: var(--r-lg);
+    max-width: 640px;
+    width: 100%;
+    max-height: 84vh;
+    overflow-y: auto;
+    padding: 22px 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16);
+    border: 1px solid var(--border);
+  }
+
+  .admin-modal-hd {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .admin-modal-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--label);
+  }
+
+  .admin-modal-sub {
+    font-size: 12.5px;
+    color: var(--label-2);
+    margin-top: 2px;
+  }
+
+  .admin-modal-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--label-2);
+    flex-shrink: 0;
+  }
+
+  .admin-modal-close:hover {
+    background: var(--surface-hover);
+    color: var(--label);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 980px) {
+    .users-split {
+      grid-template-columns: 1fr;
+    }
+    .user-list-pane {
+      position: static;
+    }
+    .sidebar-list {
+      max-height: 240px;
+    }
+    .stat-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 820px) {
+    .mobile-topbar {
+      display: flex;
+    }
+    .nav-sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      transform: translateX(-100%);
+      transition: transform 0.22s ease;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.14);
+    }
+    .nav-sidebar.open {
+      transform: translateX(0);
+    }
+    .nav-close-btn {
+      display: flex;
+    }
+    .main-panel {
+      padding: 20px 16px 36px;
+    }
+    .cycle-meta-grid {
+      grid-template-columns: 1fr;
+    }
+    .toolbar .admin-input {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
 </style>
 </head>
 <body>
 
 <!-- ═══════════════ AUTH GATE ═══════════════ -->
-<div id="admin-auth-gate">
+<div id="admin-auth-gate" role="dialog" aria-modal="true" aria-labelledby="auth-heading">
   <div class="auth-card">
-    <div class="auth-logo" style="display:flex;align-items:center;justify-content:center;margin-bottom:12px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ff2d55" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
-    <div class="auth-title">Moodly Admin</div>
-    <div class="auth-sub">Masukkan password administrator untuk akses</div>
-    <input type="password" id="admin-pw-in" class="auth-input" placeholder="Password admin..." onkeydown="if(event.key==='Enter')loginAdmin()">
-    <button class="admin-btn" style="width:100%;justify-content:center" onclick="loginAdmin()">Masuk Dashboard →</button>
-    <div id="auth-err" style="color:#ff4b72;font-size:12px;font-weight:700;margin-top:12px;display:none">Password salah!</div>
+    <div class="auth-icon" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="11" width="16" height="10" rx="2.5"/>
+        <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+      </svg>
+    </div>
+    <h1 class="auth-brand" id="auth-heading">mood<span>ly</span></h1>
+    <p class="auth-sub">Masukkan kata sandi admin untuk melanjutkan</p>
+    <div class="auth-field">
+      <label class="input-label" for="admin-pw-in" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Kata Sandi Admin</label>
+      <input type="password" id="admin-pw-in" class="auth-input" placeholder="Kata sandi admin" autocomplete="current-password" onkeydown="if(event.key==='Enter')loginAdmin()">
+    </div>
+    <button type="button" class="admin-btn" style="width:100%" onclick="loginAdmin()">Masuk</button>
+    <div id="auth-err" class="auth-err" role="alert">Kata sandi salah. Silakan coba lagi.</div>
   </div>
 </div>
 
-<!-- ═══════════════ HEADER ═══════════════ -->
-<header class="admin-hd">
-  <div class="admin-hd-left">
-    <div class="admin-logo" style="display:flex;align-items:center;justify-content:center"><img src="img/3d/3d-heart.png" style="width:28px;height:28px;object-fit:contain" alt=""></div>
-    <div>
-      <div class="admin-title">moodly <span style="font-weight:400;font-size:16px;opacity:0.8">admin</span></div>
-      <div class="admin-sub">Sistem Manajemen & Kontrol Passcode</div>
+<!-- ═══════════════ APP SHELL ═══════════════ -->
+<div class="app-shell">
+
+  <!-- Backdrop for mobile drawer -->
+  <div class="nav-backdrop" id="nav-backdrop" onclick="toggleMobileNav(false)"></div>
+
+  <!-- Left Navigation Sidebar -->
+  <aside class="nav-sidebar" id="nav-sidebar" aria-label="Navigasi Admin">
+    <div class="nav-brand">
+      <div class="brand-wordmark">
+        <span>mood<b>ly</b></span>
+        <span class="brand-tag">Admin</span>
+      </div>
+      <button type="button" class="nav-close-btn" aria-label="Tutup menu" onclick="toggleMobileNav(false)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
     </div>
-  </div>
 
-  <nav class="admin-nav">
-    <button class="admin-nav-btn active" onclick="switchTab('users', this)">Pengguna</button>
-    <button class="admin-nav-btn" onclick="switchTab('cycle', this)">🌸 Siklus & Periode</button>
-    <button class="admin-nav-btn" onclick="switchTab('passcode', this)">Passcode 6-Digit</button>
-    <button class="admin-nav-btn" onclick="switchTab('ai', this)">AI & Chatbot</button>
-    <button class="admin-nav-btn" onclick="switchTab('rsvp', this)">Respon Kencan</button>
-    <button class="admin-nav-btn" onclick="switchTab('analytics', this)">Analitik</button>
-    <button class="admin-nav-btn" onclick="switchTab('cache', this)">Cache Artikel</button>
-  </nav>
-</header>
+    <div class="nav-scroll">
+      <div class="nav-group-label">Pemantauan</div>
+      <nav class="admin-nav">
+        <button type="button" class="admin-nav-btn active" data-tab="users" onclick="switchTab('users', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Pengguna
+        </button>
+        <button type="button" class="admin-nav-btn" data-tab="cycle" onclick="switchTab('cycle', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Siklus &amp; Periode
+        </button>
+        <button type="button" class="admin-nav-btn" data-tab="analytics" onclick="switchTab('analytics', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/></svg>
+          Analitik
+        </button>
+      </nav>
 
-<!-- ═══════════════ MAIN BODY ═══════════════ -->
-<div class="admin-body">
-
-  <!-- SIDEBAR (FOR USERS) -->
-  <aside class="sidebar" id="admin-sidebar">
-    <div class="sidebar-top">
-      <input type="text" class="sidebar-search" id="user-search" placeholder="Cari nama pengguna..." oninput="filterUsers(this.value)">
+      <div class="nav-group-label">Pengaturan</div>
+      <nav class="admin-nav">
+        <button type="button" class="admin-nav-btn" data-tab="passcode" onclick="switchTab('passcode', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          Passcode
+        </button>
+        <button type="button" class="admin-nav-btn" data-tab="ai" onclick="switchTab('ai', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          AI &amp; Chatbot
+        </button>
+        <button type="button" class="admin-nav-btn" data-tab="rsvp" onclick="switchTab('rsvp', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Respon Kencan
+        </button>
+        <button type="button" class="admin-nav-btn" data-tab="cache" onclick="switchTab('cache', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          Cache Artikel
+        </button>
+      </nav>
     </div>
-    <div class="sidebar-list" id="user-list">
-      <div style="color:rgba(255,255,255,.4);font-size:12px;padding:14px;text-align:center">Memuat daftar pengguna...</div>
+
+    <div class="nav-footer">
+      <a href="/" target="_blank" rel="noopener" class="nav-footer-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Buka Aplikasi
+      </a>
+      <button type="button" class="nav-footer-link danger" onclick="logoutAdmin()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Keluar
+      </button>
     </div>
   </aside>
 
-  <!-- MAIN PANEL -->
-  <main class="main-panel">
+  <!-- Main Workspace -->
+  <div class="main-wrap">
+    <header class="mobile-topbar">
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Buka menu navigasi" aria-expanded="false" onclick="toggleMobileNav(true)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <div class="mobile-title" id="mobile-page-title">Pengguna</div>
+      <div style="width:36px"></div>
+    </header>
 
-    <!-- 1. TAB: USERS -->
-    <div id="tab-users" class="admin-view active">
-      <div id="user-detail-container">
-        <div style="text-align:center;padding:60px 20px;color:var(--muted)">
-          <div style="font-size:42px;margin-bottom:12px">👥</div>
-          <div style="font-size:16px;font-weight:800;color:var(--text)">Pilih Pengguna di Sidebar</div>
-          <div style="font-size:12px;margin-top:4px">Klik salah satu nama pengguna di sebelah kiri untuk melihat riwayat check-in & siklus.</div>
-        </div>
-      </div>
-    </div>
+    <main class="main-panel">
 
-    
-    <!-- 1.5. TAB: SIKLUS & PERIODE (CYCLE TRACKER OVERVIEW) -->
-    <div id="tab-cycle" class="admin-view">
-      <div class="stat-grid" style="margin-bottom:20px">
-        <div class="stat-card">
-          <div class="stat-ic" style="background:#fff0f4;color:#ff2d55">🌸</div>
-          <div><div class="stat-val" id="cy-total-users">0</div><div class="stat-lbl">Pengguna Terlacak</div></div>
+      <!-- 1. TAB: USERS -->
+      <section id="tab-users" class="admin-view active">
+        <div class="page-hd">
+          <h1 class="page-title">Pengguna</h1>
+          <p class="page-sub">Pantau riwayat check-in mood dan pelacakan siklus per pengguna.</p>
         </div>
-        <div class="stat-card">
-          <div class="stat-ic" style="background:#fee2e2;color:#dc2626">🩸</div>
-          <div><div class="stat-val" id="cy-active-mens">0</div><div class="stat-lbl">Sedang Menstruasi</div></div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-ic" style="background:#eff6ff;color:#2563eb">🔄</div>
-          <div><div class="stat-val" id="cy-avg-cycle">28 Hari</div><div class="stat-lbl">Rata-Rata Siklus</div></div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-ic" style="background:#fef3c7;color:#b45309">⏳</div>
-          <div><div class="stat-val" id="cy-avg-duration">5 Hari</div><div class="stat-lbl">Rata-Rata Durasi Mens</div></div>
-        </div>
-      </div>
 
-      <div class="card-box">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:12px">
-          <div>
-            <div class="card-title" style="margin-bottom:4px">Pelacakan Siklus Semua Pengguna</div>
-            <div class="card-desc" style="margin-bottom:0">Status fase menstruasi, hari siklus, dan perkiraan periode berikutnya secara real-time.</div>
+        <div class="users-split">
+          <div class="user-list-pane" id="admin-sidebar">
+            <div class="search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <label for="user-search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Cari nama pengguna</label>
+              <input type="text" class="sidebar-search" id="user-search" placeholder="Cari pengguna..." oninput="filterUsers(this.value)">
+            </div>
+            <div class="sidebar-list" id="user-list">
+              <div style="color:var(--label-2);font-size:12.5px;padding:18px;text-align:center">Memuat daftar pengguna...</div>
+            </div>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <input type="text" id="cycle-search-input" class="admin-input" placeholder="Cari nama pengguna..." style="margin-bottom:0;width:200px;padding:8px 12px;font-size:12px" oninput="filterCycleOverview(this.value)">
-            <select id="cycle-filter-phase" class="admin-input" style="margin-bottom:0;width:150px;padding:8px 10px;font-size:12px" onchange="filterCycleOverview()">
-              <option value="all">Semua Fase</option>
-              <option value="mens">Menstruasi</option>
-              <option value="foll">Folikular</option>
-              <option value="ovul">Ovulasi</option>
-              <option value="lute">Luteal (PMS)</option>
-            </select>
+
+          <div id="user-detail-container">
+            <div class="empty-state">
+              <div class="empty-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <div class="empty-title">Pilih pengguna</div>
+              <p class="empty-sub">Pilih salah satu pengguna di daftar sebelah kiri untuk melihat ringkasan siklus dan riwayat check-in.</p>
+            </div>
           </div>
         </div>
+      </section>
 
-        <table class="admin-table">
-          <thead>
-            <tr>
-              <th>Pengguna</th>
-              <th>Fase Hari Ini</th>
-              <th>Hari Siklus</th>
-              <th>Periode Terakhir (LMP)</th>
-              <th>Estimasi Mens Berikutnya</th>
-              <th>Total Periode</th>
-              <th>Aksi</th>
-            </tr>
-          </thead>
-          <tbody id="cycle-overview-tbody">
-            <tr><td colspan="7" style="text-align:center;padding:24px;color:var(--muted)">Memuat data siklus...</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- 2. TAB: PASSCODE 6-DIGIT SETTING -->
-    <div id="tab-passcode" class="admin-view">
-      <div class="passcode-setting-box">
-        <div class="card-title">Pengaturan Passcode Pengguna</div>
-        <div class="card-desc">
-          Atur PIN 6 digit yang wajib dimasukkan ketika pengguna membuka aplikasi Moodly.
+      <!-- 2. TAB: SIKLUS & PERIODE -->
+      <section id="tab-cycle" class="admin-view">
+        <div class="page-hd">
+          <h1 class="page-title">Siklus &amp; Periode</h1>
+          <p class="page-sub">Ringkasan fase menstruasi dan perkiraan periode berikutnya untuk semua pengguna.</p>
         </div>
 
-        <label class="input-label">Passcode Aktif Saat Ini</label>
-        <div class="pc-display-big" id="current-pc-display">------</div>
-
-        <label class="input-label" for="new-passcode-input">Ganti Passcode Baru (Harus 6 Digit Angka)</label>
-        <input type="tel" id="new-passcode-input" class="admin-input" placeholder="Contoh: 261004" maxlength="6" pattern="[0-9]*">
-
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;">
-          <input type="checkbox" id="passcode-toggle-enabled" checked style="width:18px;height:18px;accent-color:var(--p1);cursor:pointer">
-          <label for="passcode-toggle-enabled" style="font-size:13px;font-weight:700;color:var(--text);cursor:pointer">
-            Wajibkan Passcode saat pengguna membuka aplikasi
-          </label>
-        </div>
-
-        <button class="admin-btn" onclick="saveNewPasscode()">
-          Simpan Passcode Baru
-        </button>
-
-        <div id="pc-status-msg" style="margin-top:14px;font-size:12px;font-weight:700;color:var(--p1);display:none">
-          Passcode berhasil disimpan.
-        </div>
-      </div>
-    </div>
-
-    <!-- 2.5. TAB: AI & CHATBOT SETTING -->
-    <div id="tab-ai" class="admin-view">
-      <div class="card-box" style="max-width:650px">
-        <div class="card-title">Pengaturan AI Chatbot (Jes)</div>
-        <div class="card-desc">
-          Konfigurasikan API Key AI agar Jes bisa merespons curhat secara interaktif dan real-time menggunakan model tercanggih (Groq Llama 3.3 / Google Gemini 1.5/2.0 Flash).
-        </div>
-
-        <label class="input-label" for="admin-groq-key">Groq API Key (Rekomendasi Utama: Cepat &amp; Gratis)</label>
-        <input type="password" id="admin-groq-key" class="admin-input" placeholder="gsk_..." style="font-family:monospace">
-        <div style="font-size:11px;color:var(--muted);margin:-8px 0 14px">Dapatkan gratis di <a href="https://console.groq.com/keys" target="_blank" style="color:var(--p1)">console.groq.com/keys</a></div>
-
-        <label class="input-label" for="admin-gemini-key">Google Gemini API Key (Alternatif)</label>
-        <input type="password" id="admin-gemini-key" class="admin-input" placeholder="AIzaSy..." style="font-family:monospace">
-        <div style="font-size:11px;color:var(--muted);margin:-8px 0 16px">Dapatkan gratis di <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color:var(--p1)">aistudio.google.com</a></div>
-
-        <div style="display:flex;gap:10px">
-          <button class="admin-btn" onclick="saveAIKeys()">Simpan Konfigurasi AI</button>
-          <button class="admin-btn secondary" onclick="testAIConnection()">Uji Koneksi AI</button>
-        </div>
-
-        <div id="ai-status-msg" style="margin-top:14px;font-size:12px;font-weight:700;display:none"></div>
-      </div>
-    </div>
-
-    <!-- 3. TAB: RSVP BIRTHDAY DATE GIMMICK -->
-    <div id="tab-rsvp" class="admin-view">
-      <div class="card-box" style="max-width:700px">
-        <div class="card-title">Respon Undangan Kencan Ulang Tahun</div>
-        <div class="card-desc">
-          Melihat status konfirmasi kencan di <b>Giur Bistro (Sabtu, 24 Oktober 2026 14:30)</b> dari pengguna.
-        </div>
-
-        <div style="background:var(--gl);border:1.5px solid var(--border);border-radius:16px;padding:18px;margin-bottom:18px">
-          <div style="font-size:12px;font-weight:800;color:var(--p1);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Status Konfirmasi Terakhir</div>
-          <div id="rsvp-status-badge" style="font-size:20px;font-weight:800;color:var(--text);margin-bottom:6px">
-            Menunggu Respon...
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-lbl">Pengguna Terlacak</div>
+            <div class="stat-val" id="cy-total-users">0</div>
           </div>
-          <div id="rsvp-meta-info" style="font-size:12px;color:var(--muted)">
-            Belum ada konfirmasi yang tercatat.
+          <div class="stat-card">
+            <div class="stat-lbl">Sedang Menstruasi</div>
+            <div class="stat-val" id="cy-active-mens">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-lbl">Rata-Rata Siklus</div>
+            <div class="stat-val" id="cy-avg-cycle">28 Hari</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-lbl">Rata-Rata Durasi</div>
+            <div class="stat-val" id="cy-avg-duration">5 Hari</div>
           </div>
         </div>
 
-        <div style="display:flex;gap:10px">
-          <button class="admin-btn secondary" onclick="loadRsvpData()">Refresh Respon</button>
-          <a href="/" target="_blank" class="admin-btn">Buka Aplikasi Moodly ↗</a>
+        <div class="card-box">
+          <div class="card-hd">
+            <div>
+              <h2 class="card-title">Status Semua Pengguna</h2>
+            </div>
+            <div class="toolbar">
+              <label for="cycle-search-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Cari pengguna siklus</label>
+              <input type="text" id="cycle-search-input" class="admin-input" placeholder="Cari pengguna..." oninput="filterCycleOverview()">
+              <label for="cycle-filter-phase" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Filter fase</label>
+              <select id="cycle-filter-phase" class="admin-select" onchange="filterCycleOverview()">
+                <option value="all">Semua Fase</option>
+                <option value="mens">Menstruasi</option>
+                <option value="foll">Folikular</option>
+                <option value="ovul">Ovulasi</option>
+                <option value="lute">Luteal (PMS)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Pengguna</th>
+                  <th>Fase Hari Ini</th>
+                  <th>Hari Siklus</th>
+                  <th>Periode Terakhir</th>
+                  <th>Estimasi Berikutnya</th>
+                  <th>Total</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="cycle-overview-tbody">
+                <tr><td colspan="7" style="text-align:center;padding:28px;color:var(--label-2)">Memuat data siklus...</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
+      </section>
+
+      <!-- 3. TAB: PASSCODE -->
+      <section id="tab-passcode" class="admin-view">
+        <div class="page-hd">
+          <h1 class="page-title">Passcode</h1>
+          <p class="page-sub">Atur PIN 6 digit yang diminta saat pengguna membuka Moodly.</p>
+        </div>
+
+        <div class="card-box form-card">
+          <div class="input-label">Passcode Aktif</div>
+          <div class="pc-display-big" id="current-pc-display">------</div>
+
+          <div class="field-group">
+            <label class="input-label" for="new-passcode-input">Passcode Baru (6 digit angka)</label>
+            <input type="tel" id="new-passcode-input" class="admin-input" placeholder="Contoh: 261004" maxlength="6" pattern="[0-9]*">
+          </div>
+
+          <div class="ios-switch-row">
+            <label class="ios-switch-label" for="passcode-toggle-enabled">Wajibkan passcode saat membuka aplikasi</label>
+            <input type="checkbox" id="passcode-toggle-enabled" class="ios-switch" checked>
+          </div>
+
+          <button type="button" class="admin-btn" onclick="saveNewPasscode()">Simpan Perubahan</button>
+          <div id="pc-status-msg" class="status-msg" style="color:var(--green)">Passcode berhasil disimpan.</div>
+        </div>
+      </section>
+
+      <!-- 4. TAB: AI & CHATBOT -->
+      <section id="tab-ai" class="admin-view">
+        <div class="page-hd">
+          <h1 class="page-title">AI &amp; Chatbot</h1>
+          <p class="page-sub">Konfigurasi API Key untuk respons curhat Jes secara real-time.</p>
+        </div>
+
+        <div class="card-box form-card">
+          <div class="field-group">
+            <label class="input-label" for="admin-groq-key">Groq API Key</label>
+            <input type="password" id="admin-groq-key" class="admin-input" placeholder="gsk_..." style="font-family:ui-monospace,monospace">
+            <div class="field-hint">Rekomendasi utama. Buat key di <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a></div>
+          </div>
+
+          <div class="field-group">
+            <label class="input-label" for="admin-gemini-key">Google Gemini API Key</label>
+            <input type="password" id="admin-gemini-key" class="admin-input" placeholder="AIzaSy..." style="font-family:ui-monospace,monospace">
+            <div class="field-hint">Alternatif. Buat key di <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">aistudio.google.com</a></div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="admin-btn" onclick="saveAIKeys()">Simpan Konfigurasi</button>
+            <button type="button" class="admin-btn secondary" onclick="testAIConnection()">Uji Koneksi</button>
+          </div>
+
+          <div id="ai-status-msg" class="status-msg"></div>
+        </div>
+      </section>
+
+      <!-- 5. TAB: RSVP -->
+      <section id="tab-rsvp" class="admin-view">
+        <div class="page-hd">
+          <h1 class="page-title">Respon Kencan</h1>
+          <p class="page-sub">Status konfirmasi undangan di Giur Bistro (Sabtu, 24 Oktober 2026 pukul 14:30).</p>
+        </div>
+
+        <div class="card-box form-card">
+          <div class="rsvp-box">
+            <div class="rsvp-k">Status Konfirmasi Terakhir</div>
+            <div id="rsvp-status-badge" class="rsvp-v">Menunggu respon...</div>
+            <div id="rsvp-meta-info" class="rsvp-meta">Belum ada konfirmasi yang tercatat.</div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="admin-btn secondary" onclick="loadRsvpData()">Muat Ulang</button>
+            <a href="/" target="_blank" rel="noopener" class="admin-btn">Buka Moodly</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. TAB: ANALYTICS -->
+      <section id="tab-analytics" class="admin-view">
+        <div class="page-hd">
+          <h1 class="page-title">Analitik</h1>
+          <p class="page-sub">Ringkasan aktivitas check-in dan distribusi mood dari seluruh pengguna.</p>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-lbl">Total Pengguna</div>
+            <div class="stat-val" id="st-users">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-lbl">Total Check-In</div>
+            <div class="stat-val" id="st-entries">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-lbl">Rata-Rata Mood</div>
+            <div class="stat-val" id="st-avg">-</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-lbl">Total Periode</div>
+            <div class="stat-val" id="st-streak">0</div>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <div class="card-hd">
+            <h2 class="card-title">Distribusi Suasana Hati</h2>
+          </div>
+          <div id="analytics-mood-bars" style="display:flex;flex-direction:column;gap:14px;">
+            <div style="font-size:13px;color:var(--label-2)">Memuat distribusi mood...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. TAB: CACHE MANAGER -->
+      <section id="tab-cache" class="admin-view">
+        <div class="page-hd">
+          <h1 class="page-title">Cache Artikel</h1>
+          <p class="page-sub">Bersihkan cache lokal agar artikel harian dimuat ulang.</p>
+        </div>
+
+        <div class="card-box form-card">
+          <p class="card-desc" style="margin-bottom:18px;margin-top:0">
+            Artikel harian disimpan per hari di penyimpanan perangkat. Gunakan tombol di bawah untuk menghapus cache dan memaksa pembaruan.
+          </p>
+          <button type="button" class="admin-btn" onclick="invalidateNewsCache()">Hapus Cache Artikel</button>
+          <div id="cache-status-msg" class="status-msg" style="color:var(--green)">Cache artikel berhasil dibersihkan.</div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ═══════════════ MODAL DETAIL LOG HARIAN PERIODE ═══════════════ -->
+<div id="period-detail-modal" class="admin-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="pmodal-title" onclick="if(event.target===this)closePeriodModal()">
+  <div class="admin-modal-box">
+    <div class="admin-modal-hd">
+      <div>
+        <div class="admin-modal-title" id="pmodal-title">Detail Log Harian</div>
+        <div class="admin-modal-sub" id="pmodal-sub">Memuat tanggal...</div>
       </div>
+      <button type="button" class="admin-modal-close" aria-label="Tutup modal" onclick="closePeriodModal()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
     </div>
-
-    <!-- 4. TAB: ANALYTICS -->
-    <div id="tab-analytics" class="admin-view">
-      <div class="stat-grid">
-        <div class="stat-card">
-          <div class="stat-ic">👥</div>
-          <div><div class="stat-val" id="st-users">0</div><div class="stat-lbl">Total Pengguna</div></div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-ic">📝</div>
-          <div><div class="stat-val" id="st-entries">0</div><div class="stat-lbl">Total Check-In</div></div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-ic">✨</div>
-          <div><div class="stat-val" id="st-avg">0</div><div class="stat-lbl">Rata-Rata Mood</div></div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-ic">🔥</div>
-          <div><div class="stat-val" id="st-streak">0</div><div class="stat-lbl">Top Streak Hari</div></div>
-        </div>
-      </div>
-
-      <div class="card-box">
-        <div class="card-title">Distribusi Suasana Hati (Mood) Pengguna</div>
-        <div id="analytics-mood-bars" style="display:flex;flex-direction:column;gap:10px;">
-          <!-- Populated by JS -->
-        </div>
-      </div>
+    <div id="pmodal-body">
+      <div style="text-align:center;padding:24px;color:var(--label-2)">Memuat data harian...</div>
     </div>
-
-    <!-- 5. TAB: CACHE MANAGER -->
-    <div id="tab-cache" class="admin-view">
-      <div class="card-box" style="max-width:600px">
-        <div class="card-title">Manajemen Cache Berita & Artikel</div>
-        <div class="card-desc">
-          Artikel harian disimpan dengan cache key harian. Klik tombol di bawah ini jika ingin memaksa refresh artikel untuk semua perangkat.
-        </div>
-        <button class="admin-btn" onclick="invalidateNewsCache()">
-          Hapus Cache & Perbarui Artikel
-        </button>
-        <div id="cache-status-msg" style="margin-top:14px;font-size:12px;font-weight:700;color:#0a9e3f;display:none">
-          Cache berhasil dibersihkan.
-        </div>
-      </div>
-    </div>
-
-  </main>
+  </div>
 </div>
 
 <!-- ═══════════════ SCRIPTS ═══════════════ -->
@@ -548,32 +1529,71 @@ const FIREBASE_CONFIG = {
 const app = initializeApp(FIREBASE_CONFIG);
 const db  = getFirestore(app);
 
+const TAB_TITLES = {
+  users: 'Pengguna',
+  cycle: 'Siklus & Periode',
+  passcode: 'Passcode',
+  ai: 'AI & Chatbot',
+  rsvp: 'Respon Kencan',
+  analytics: 'Analitik',
+  cache: 'Cache Artikel'
+};
+
 // AUTH
 window.loginAdmin = () => {
   const pw = document.getElementById('admin-pw-in').value;
   if (pw === 'moodly2025admin' || pw === 'admin123' || pw === '241026') {
     sessionStorage.setItem('moodly_admin_logged', 'true');
     document.getElementById('admin-auth-gate').style.display = 'none';
+    document.getElementById('auth-err').style.display = 'none';
   } else {
     document.getElementById('auth-err').style.display = 'block';
   }
+};
+
+window.logoutAdmin = () => {
+  sessionStorage.removeItem('moodly_admin_logged');
+  document.getElementById('admin-pw-in').value = '';
+  document.getElementById('auth-err').style.display = 'none';
+  document.getElementById('admin-auth-gate').style.display = 'flex';
+  toggleMobileNav(false);
 };
 
 if (sessionStorage.getItem('moodly_admin_logged') === 'true') {
   document.getElementById('admin-auth-gate').style.display = 'none';
 }
 
+// MOBILE NAV DRAWER
+window.toggleMobileNav = (open) => {
+  const sidebar = document.getElementById('nav-sidebar');
+  const backdrop = document.getElementById('nav-backdrop');
+  const btn = document.getElementById('mobile-menu-btn');
+  if (!sidebar || !backdrop) return;
+  sidebar.classList.toggle('open', open);
+  backdrop.classList.toggle('show', open);
+  if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+};
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closePeriodModal();
+    toggleMobileNav(false);
+  }
+});
+
 // TABS
 window.switchTab = (tab, btn) => {
   document.querySelectorAll('.admin-nav-btn').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
+  const activeBtn = btn || document.querySelector(`.admin-nav-btn[data-tab="${tab}"]`);
+  if (activeBtn) activeBtn.classList.add('active');
 
   document.querySelectorAll('.admin-view').forEach(v => v.classList.remove('active'));
   const target = document.getElementById(`tab-${tab}`);
   if (target) target.classList.add('active');
 
-  const sidebar = document.getElementById('admin-sidebar');
-  if (sidebar) sidebar.style.display = tab === 'users' ? 'flex' : 'none';
+  const mobileTitle = document.getElementById('mobile-page-title');
+  if (mobileTitle) mobileTitle.textContent = TAB_TITLES[tab] || 'Moodly Admin';
+  toggleMobileNav(false);
 
   if (tab === 'cycle') loadAllUsersCycleOverview();
   if (tab === 'passcode') loadPasscodeSetting();
@@ -599,7 +1619,7 @@ window.loadPasscodeSetting = async () => {
       localStorage.setItem('moodly_app_passcode', pin);
       localStorage.setItem('moodly_passcode_enabled', data.enabled !== false ? 'true' : 'false');
     }
-  } catch(e) {
+  } catch (e) {
     console.warn('loadPasscode cloud sync check:', e.message);
   }
 };
@@ -609,32 +1629,29 @@ window.saveNewPasscode = async () => {
   const enabled = document.getElementById('passcode-toggle-enabled').checked;
 
   if (inp && !/^\d{6}$/.test(inp)) {
-    alert('Passcode harus tepat 6 digit angka!');
+    alert('Passcode harus tepat 6 digit angka.');
     return;
   }
 
   const pin = inp || document.getElementById('current-pc-display').textContent || '261004';
 
-  // 1. Save locally immediately
   localStorage.setItem('moodly_app_passcode', pin);
   localStorage.setItem('moodly_passcode_enabled', enabled ? 'true' : 'false');
   document.getElementById('current-pc-display').textContent = pin;
   document.getElementById('new-passcode-input').value = '';
 
-  // 2. Try Firestore cloud backup silently
   try {
     await setDoc(doc(db, 'users', 'global_config'), {
       passcode: pin,
       enabled: enabled,
       updatedAt: serverTimestamp()
     }, { merge: true });
-  } catch(e) {
+  } catch (e) {
     console.warn('Firestore cloud sync skipped (permissions):', e.message);
   }
 
-  // 3. Always show positive feedback to admin
   const msg = document.getElementById('pc-status-msg');
-  msg.textContent = `Passcode berhasil diubah menjadi: ${pin}`;
+  msg.textContent = `Passcode berhasil diperbarui menjadi ${pin}.`;
   msg.style.display = 'block';
   setTimeout(() => { msg.style.display = 'none'; }, 3500);
 };
@@ -675,8 +1692,8 @@ window.saveAIKeys = async () => {
   }
 
   const msg = document.getElementById('ai-status-msg');
-  msg.textContent = 'Konfigurasi API Key AI berhasil disimpan.';
-  msg.style.color = 'var(--p1)';
+  msg.textContent = 'Konfigurasi API Key berhasil disimpan.';
+  msg.style.color = 'var(--green)';
   msg.style.display = 'block';
   setTimeout(() => { msg.style.display = 'none'; }, 3500);
 };
@@ -685,8 +1702,8 @@ window.testAIConnection = async () => {
   const groq = document.getElementById('admin-groq-key').value.trim() || localStorage.getItem('moodly_groq_key');
   const gemini = document.getElementById('admin-gemini-key').value.trim() || localStorage.getItem('moodly_gemini_key');
   const msg = document.getElementById('ai-status-msg');
-  msg.textContent = '⏳ Menguji koneksi AI...';
-  msg.style.color = '#f59e0b';
+  msg.textContent = 'Menguji koneksi AI...';
+  msg.style.color = 'var(--label-2)';
   msg.style.display = 'block';
 
   try {
@@ -701,8 +1718,8 @@ window.testAIConnection = async () => {
         })
       });
       if (res.ok) {
-        msg.textContent = 'Koneksi Groq AI Berhasil & Aktif.';
-        msg.style.color = '#10b981';
+        msg.textContent = 'Koneksi Groq AI berhasil dan aktif.';
+        msg.style.color = 'var(--green)';
         return;
       }
     }
@@ -713,16 +1730,16 @@ window.testAIConnection = async () => {
         body: JSON.stringify({ contents: [{ parts: [{ text: 'Halo test' }] }] })
       });
       if (res.ok) {
-        msg.textContent = 'Koneksi Gemini AI Berhasil & Aktif.';
-        msg.style.color = '#10b981';
+        msg.textContent = 'Koneksi Gemini AI berhasil dan aktif.';
+        msg.style.color = 'var(--green)';
         return;
       }
     }
-    msg.textContent = 'API Key belum valid atau kuota habis. Jes akan menggunakan Offline Empathy Engine.';
-    msg.style.color = '#ef4444';
+    msg.textContent = 'API Key belum valid atau kuota habis. Jes akan memakai mode offline.';
+    msg.style.color = 'var(--red)';
   } catch (e) {
-    msg.textContent = `❌ Gagal menguji koneksi: ${e.message}`;
-    msg.style.color = '#ef4444';
+    msg.textContent = `Gagal menguji koneksi: ${e.message}`;
+    msg.style.color = 'var(--red)';
   }
 };
 
@@ -738,22 +1755,23 @@ window.loadRsvpData = async () => {
       const devIds = Object.keys(responses);
       if (devIds.length > 0) {
         const lastResp = responses[devIds[devIds.length - 1]];
-        badge.innerHTML = '<b>Dikonfirmasi: Aku Pasti Datang!</b>';
-        badge.style.color = 'var(--p1)';
+        badge.textContent = 'Dikonfirmasi: Hadir';
+        badge.style.color = 'var(--accent)';
         meta.innerHTML = `Device: <code>${lastResp.deviceId}</code><br>Catatan: "${lastResp.note || 'Siap datang'}"<br>Waktu: ${new Date(lastResp.timestamp).toLocaleString('id-ID')}`;
         return;
       }
     }
-  } catch(e) {}
+  } catch (e) {}
 
   const localRsvp = JSON.parse(localStorage.getItem('moodly_date_rsvp') || 'null');
   if (localRsvp) {
-    badge.innerHTML = '<b>Dikonfirmasi: Aku Pasti Datang!</b>';
-    badge.style.color = 'var(--p1)';
+    badge.textContent = 'Dikonfirmasi: Hadir';
+    badge.style.color = 'var(--accent)';
     meta.innerHTML = `Device: <code>${localRsvp.deviceId}</code><br>Catatan: "${localRsvp.note}"<br>Waktu: ${new Date(localRsvp.timestamp).toLocaleString('id-ID')}`;
   } else {
-    badge.innerHTML = '⏳ Menunggu Respon...';
-    meta.innerHTML = 'Pengguna belum mengklik tombol konfirmasi undangan.';
+    badge.textContent = 'Menunggu respon';
+    badge.style.color = 'var(--label)';
+    meta.textContent = 'Pengguna belum mengonfirmasi undangan.';
   }
 };
 
@@ -795,10 +1813,10 @@ function calcUserCycleInfo(periods) {
   const completed = periods.filter(p => p.endDate);
   let cycleLen = 28;
   if (completed.length >= 2) {
-    const sorted = [...completed].sort((a,b) => new Date(a.startDate) - new Date(b.startDate));
+    const sorted = [...completed].sort((a, b) => new Date(a.startDate) - new Date(b.startDate));
     let tot = 0, cnt = 0;
     for (let i = 1; i < sorted.length; i++) {
-      const d = Math.round((new Date(sorted[i].startDate) - new Date(sorted[i-1].startDate)) / 86400000);
+      const d = Math.round((new Date(sorted[i].startDate) - new Date(sorted[i - 1].startDate)) / 86400000);
       if (d >= 21 && d <= 45) { tot += d; cnt++; }
     }
     if (cnt > 0) cycleLen = Math.round(tot / cnt);
@@ -814,10 +1832,10 @@ function calcUserCycleInfo(periods) {
     duration = Math.round(tot / completed.length);
   }
 
-  const sortedRecent = [...periods].sort((a,b) => new Date(b.startDate) - new Date(a.startDate));
+  const sortedRecent = [...periods].sort((a, b) => new Date(b.startDate) - new Date(a.startDate));
   const lastPeriod = sortedRecent[0];
   const today = new Date();
-  today.setHours(0,0,0,0);
+  today.setHours(0, 0, 0, 0);
   const todayStr = today.toISOString().split('T')[0];
 
   const activePeriod = periods.find(p => {
@@ -836,7 +1854,7 @@ function calcUserCycleInfo(periods) {
       hasData: true,
       phase: 'mens',
       phaseLabel: `Menstruasi (Hari ke-${dayOfPeriod})`,
-      phaseDesc: 'Sedang dalam masa pendarahan menstruasi. Disarankan istirahat cukup & hidrasi optimal.',
+      phaseDesc: 'Sedang dalam masa menstruasi. Disarankan istirahat cukup dan menjaga hidrasi.',
       dayOfCycle: dayOfPeriod,
       cycleLen,
       duration,
@@ -848,7 +1866,7 @@ function calcUserCycleInfo(periods) {
   }
 
   const lmp = new Date(lastPeriod.startDate);
-  lmp.setHours(0,0,0,0);
+  lmp.setHours(0, 0, 0, 0);
   const daysSince = Math.round((today - lmp) / 86400000);
   const dayOfCycle = ((daysSince % cycleLen) + cycleLen) % cycleLen + 1;
 
@@ -857,7 +1875,7 @@ function calcUserCycleInfo(periods) {
 
   let phase = 'lute';
   let phaseLabel = `Fase Luteal / PMS (Hari ke-${dayOfCycle})`;
-  let phaseDesc = 'Progesteron meningkat. Mungkin terjadi gejala PMS seperti kram ringan, sensitif, atau lelah.';
+  let phaseDesc = 'Progesteron meningkat. Mungkin muncul gejala PMS seperti kram ringan, sensitif, atau lelah.';
 
   if (dayOfCycle <= duration) {
     phase = 'mens';
@@ -869,8 +1887,8 @@ function calcUserCycleInfo(periods) {
     phaseDesc = 'Estrogen mulai meningkat, energi dan fokus biasanya kembali membaik.';
   } else if (dayOfCycle <= ovulEnd) {
     phase = 'ovul';
-    phaseLabel = `Fase Ovulasi / Masa Subur (Hari ke-${dayOfCycle})`;
-    phaseDesc = 'Masa puncak kesuburan, estrogen mencapai titik tertinggi.';
+    phaseLabel = `Fase Ovulasi (Hari ke-${dayOfCycle})`;
+    phaseDesc = 'Masa puncak kesuburan, estrogen berada di titik tertinggi.';
   }
 
   const nextPeriodDate = new Date(lmp.getTime() + cycleLen * 86400000);
@@ -893,13 +1911,11 @@ function calcUserCycleInfo(periods) {
 
 function getPhaseBadgeHtml(phase, label) {
   const p = phase || 'none';
-  const icMap = { mens: '🩸', foll: '✨', ovul: '💜', lute: '🌙', none: '⚪' };
-  const ic = icMap[p] || '⚪';
-  return `<span class="phase-badge ${p}"><span>${ic}</span> <span>${label || p}</span></span>`;
+  return `<span class="phase-badge ${p}"><span class="phase-dot" aria-hidden="true"></span><span>${label || p}</span></span>`;
 }
 
 // ════════════════════════════════════════
-// LOAD USERS & SIDEBAR
+// LOAD USERS & LIST
 // ════════════════════════════════════════
 let allUsers = [];
 let currentUid = null;
@@ -909,13 +1925,14 @@ async function loadUsers() {
     const snap = await getDocs(collection(db, 'users'));
     allUsers = [];
     for (const d of snap.docs) {
+      if (d.id === 'global_config' || d.id === 'global_ai_config') continue;
       const data = d.data();
-      let entriesCount = 0;
+      let entries = [];
       let periods = [];
 
       try {
         const es = await getDocs(collection(db, 'users', d.id, 'entries'));
-        entriesCount = es.size;
+        entries = es.docs.map(ed => ({ id: ed.id, ...ed.data() }));
       } catch {}
 
       try {
@@ -928,8 +1945,9 @@ async function loadUsers() {
 
       allUsers.push({
         id: d.id,
-        name: data.name || 'Anonymous',
-        entriesCount,
+        name: data.name || 'Pengguna',
+        entries,
+        entriesCount: entries.length,
         periodsCount: periods.length,
         periods,
         cycleInfo,
@@ -939,26 +1957,26 @@ async function loadUsers() {
 
     renderSidebar(allUsers);
     calculateAnalytics();
-  } catch(e) {
-    document.getElementById('user-list').innerHTML = `<div style="color:#ff4b72;padding:12px;font-size:12px">Gagal memuat pengguna: ${e.message}</div>`;
+  } catch (e) {
+    document.getElementById('user-list').innerHTML = `<div style="color:var(--red);padding:14px;font-size:12.5px">Gagal memuat pengguna: ${e.message}</div>`;
   }
 }
 
 function renderSidebar(users) {
   const list = document.getElementById('user-list');
   if (!users.length) {
-    list.innerHTML = `<div style="color:rgba(255,255,255,.4);padding:14px;font-size:12px">Tidak ada pengguna ditemukan.</div>`;
+    list.innerHTML = `<div style="color:var(--label-2);padding:18px;font-size:12.5px;text-align:center">Tidak ada pengguna ditemukan.</div>`;
     return;
   }
   list.innerHTML = users.map(u => `
-    <div class="user-item ${currentUid === u.id ? 'active' : ''}" onclick="window.selectUser('${u.id}')">
-      <div class="user-avatar">${(u.name || '?')[0].toUpperCase()}</div>
+    <button type="button" class="user-item ${currentUid === u.id ? 'active' : ''}" onclick="window.selectUser('${u.id}')">
+      <div class="user-avatar" aria-hidden="true">${(u.name || '?')[0].toUpperCase()}</div>
       <div class="user-info">
         <div class="user-name">${u.name}</div>
         <div class="user-meta">${u.entriesCount} check-in · ${u.periodsCount || 0} siklus</div>
       </div>
-      <div class="user-dot"></div>
-    </div>
+      <span class="user-phase-dot ${u.cycleInfo?.phase || 'none'}" aria-hidden="true"></span>
+    </button>
   `).join('');
 }
 
@@ -975,7 +1993,7 @@ window.selectUser = async (uid) => {
   currentUid = uid;
   renderSidebar(allUsers);
   const container = document.getElementById('user-detail-container');
-  container.innerHTML = `<div style="text-align:center;padding:40px;color:var(--muted)">Memuat data pengguna & riwayat siklus...</div>`;
+  container.innerHTML = `<div class="empty-state"><div class="empty-title">Memuat data pengguna...</div></div>`;
 
   let user = allUsers.find(u => u.id === uid);
   let entries = [];
@@ -1000,20 +2018,18 @@ window.selectUser = async (uid) => {
 
   const cycle = calcUserCycleInfo(periods);
 
-  // Status Menstruasi Berikutnya
   let nextPeriodText = 'Belum dapat diprediksi';
   if (cycle.activePeriod) {
-    nextPeriodText = '<span style="color:#ff2d55;font-weight:700">Sedang Menstruasi Aktif</span>';
+    nextPeriodText = '<span style="color:var(--accent)">Sedang menstruasi</span>';
   } else if (cycle.nextPeriodDate) {
     const diff = cycle.daysUntilNext;
     const diffText = diff > 0 ? `${diff} hari lagi` : diff === 0 ? 'Hari ini' : `Terlambat ${Math.abs(diff)} hari`;
-    nextPeriodText = `${formatDateIndo(cycle.nextPeriodDate)} · <b>${diffText}</b>`;
+    nextPeriodText = `${formatDateIndo(cycle.nextPeriodDate)} (${diffText})`;
   }
 
-  // Generate Periods Table rows with cycle interval
-  let periodsTableRows = '<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--muted)">Belum ada riwayat periode menstruasi yang dicatat.</td></tr>';
+  let periodsTableRows = '<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--label-2)">Belum ada riwayat periode menstruasi.</td></tr>';
   if (periods.length > 0) {
-    const sorted = [...periods].sort((a,b) => new Date(b.startDate) - new Date(a.startDate));
+    const sorted = [...periods].sort((a, b) => new Date(b.startDate) - new Date(a.startDate));
     periodsTableRows = sorted.map((p, idx) => {
       let durText = '-';
       if (p.startDate && p.endDate) {
@@ -1024,7 +2040,6 @@ window.selectUser = async (uid) => {
         durText = `${d} Hari (berjalan)`;
       }
 
-      // Interval dari periode sebelumnya (kronologis)
       let intervalText = '-';
       if (idx < sorted.length - 1) {
         const prev = sorted[idx + 1];
@@ -1034,19 +2049,19 @@ window.selectUser = async (uid) => {
 
       const isActive = !p.endDate;
       const statusBadge = isActive
-        ? '<span class="status-pill active">Sedang Aktif</span>'
+        ? '<span class="status-pill active">Aktif</span>'
         : '<span class="status-pill done">Selesai</span>';
 
       return `
         <tr>
           <td>${statusBadge}</td>
-          <td><b>${formatDateIndo(p.startDate)}</b></td>
-          <td>${p.endDate ? formatDateIndo(p.endDate) : '<span style="color:#ff2d55;font-weight:700">Masih Berlangsung</span>'}</td>
+          <td style="font-weight:600">${formatDateIndo(p.startDate)}</td>
+          <td>${p.endDate ? formatDateIndo(p.endDate) : '<span style="color:var(--accent);font-weight:500">Berlangsung</span>'}</td>
           <td>${durText}</td>
           <td>${intervalText}</td>
           <td>
-            <button class="admin-btn secondary" style="padding:6px 12px;font-size:11px" onclick="window.showPeriodDailyLogs('${uid}', '${p.id}', '${p.startDate}', '${p.endDate || ''}')">
-              📋 Detail Harian
+            <button type="button" class="admin-btn secondary sm" onclick="window.showPeriodDailyLogs('${uid}', '${p.id}', '${p.startDate}', '${p.endDate || ''}')">
+              Detail Harian
             </button>
           </td>
         </tr>
@@ -1055,122 +2070,117 @@ window.selectUser = async (uid) => {
   }
 
   container.innerHTML = `
-    <!-- USER HEADER -->
-    <div class="card-box" style="margin-bottom:18px">
-      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+    <div class="card-box">
+      <div class="card-hd" style="margin-bottom:0">
         <div>
-          <div style="display:flex;align-items:center;gap:10px">
-            <div style="font-size:22px;font-weight:800;color:var(--text)">${user.name}</div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <h2 style="font-size:20px;font-weight:700;letter-spacing:-0.02em;color:var(--label)">${user.name}</h2>
             ${getPhaseBadgeHtml(cycle.phase, cycle.phaseLabel)}
           </div>
-          <div style="font-size:11px;color:var(--muted);margin-top:4px">Device ID: <code>${user.id}</code></div>
+          <div style="font-size:12px;color:var(--label-2);margin-top:6px">Device ID: <code>${user.id}</code></div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="admin-btn secondary" onclick="exportUserCSV('${user.id}')">⬇️ Export Check-In CSV</button>
-          <button class="admin-btn" style="background:linear-gradient(135deg, #ff4b72 0%, #ff2d55 100%)" onclick="exportCycleCSV('${user.id}')">🌸 Export Siklus CSV</button>
+        <div class="btn-row">
+          <button type="button" class="admin-btn secondary sm" onclick="exportUserCSV('${user.id}')">Export Check-In</button>
+          <button type="button" class="admin-btn sm" onclick="exportCycleCSV('${user.id}')">Export Siklus</button>
         </div>
       </div>
     </div>
 
-    <!-- 4 STAT CARDS -->
-    <div class="stat-grid" style="margin-bottom:20px">
+    <div class="stat-grid">
       <div class="stat-card">
-        <div class="stat-ic">📝</div>
-        <div><div class="stat-val">${entries.length}</div><div class="stat-lbl">Check-In Mood</div></div>
+        <div class="stat-lbl">Check-In Mood</div>
+        <div class="stat-val">${entries.length}</div>
       </div>
       <div class="stat-card">
-        <div class="stat-ic" style="background:#fff0f4;color:#ff2d55">🌸</div>
-        <div><div class="stat-val">${periods.length}</div><div class="stat-lbl">Periode Mens</div></div>
+        <div class="stat-lbl">Periode Mens</div>
+        <div class="stat-val">${periods.length}</div>
       </div>
       <div class="stat-card">
-        <div class="stat-ic" style="background:#eff6ff;color:#2563eb">🔄</div>
-        <div><div class="stat-val">${cycle.cycleLen} Hari</div><div class="stat-lbl">Rata-Rata Siklus</div></div>
+        <div class="stat-lbl">Rata-Rata Siklus</div>
+        <div class="stat-val">${cycle.cycleLen} Hari</div>
       </div>
       <div class="stat-card">
-        <div class="stat-ic" style="background:#fef3c7;color:#b45309">⏳</div>
-        <div><div class="stat-val">${cycle.duration} Hari</div><div class="stat-lbl">Rata-Rata Durasi Mens</div></div>
+        <div class="stat-lbl">Rata-Rata Durasi</div>
+        <div class="stat-val">${cycle.duration} Hari</div>
       </div>
     </div>
 
-    <!-- PELACAKAN SIKLUS SAAT INI -->
     <div class="card-box">
-      <div class="card-title">
-        <span>🌸 Status Pelacakan Siklus & Menstruasi</span>
+      <div class="card-hd">
+        <h3 class="card-title">Pelacakan Siklus</h3>
+        <span style="font-size:12px;color:var(--label-2)">${periods.length} catatan</span>
       </div>
-      <div class="cycle-phase-card">
-        <div class="cycle-phase-header">
+
+      <div class="cycle-summary">
+        <div class="cycle-summary-top">
           <div>
-            <div style="font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em">Fase Siklus Hari Ini</div>
-            <div style="font-size:18px;font-weight:800;color:var(--text);margin-top:2px">${cycle.phaseLabel}</div>
+            <div style="font-size:12px;color:var(--label-2)">Fase Hari Ini</div>
+            <div style="font-size:16px;font-weight:600;color:var(--label);margin-top:2px">${cycle.phaseLabel}</div>
           </div>
           <div>${getPhaseBadgeHtml(cycle.phase, cycle.phase)}</div>
         </div>
-        <div style="font-size:12.5px;color:var(--text2);line-height:1.55;margin-bottom:14px">${cycle.phaseDesc}</div>
+        <div style="font-size:13px;color:var(--label-2);line-height:1.5">${cycle.phaseDesc}</div>
 
-        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:12px;background:#ffffff;border-radius:14px;padding:14px;border:1px solid var(--border)">
+        <div class="cycle-meta-grid">
           <div>
-            <div style="font-size:11px;font-weight:700;color:var(--muted)">PERIODE TERAKHIR (LMP)</div>
-            <div style="font-size:13.5px;font-weight:800;color:var(--text);margin-top:3px">${cycle.lastPeriod ? formatDateIndo(cycle.lastPeriod.startDate) : '-'}</div>
+            <div class="meta-k">Periode Terakhir</div>
+            <div class="meta-v">${cycle.lastPeriod ? formatDateIndo(cycle.lastPeriod.startDate) : '-'}</div>
           </div>
           <div>
-            <div style="font-size:11px;font-weight:700;color:var(--muted)">PREDIKSI MENS BERIKUTNYA</div>
-            <div style="font-size:13.5px;font-weight:800;color:var(--text);margin-top:3px">${nextPeriodText}</div>
+            <div class="meta-k">Prediksi Berikutnya</div>
+            <div class="meta-v">${nextPeriodText}</div>
           </div>
           <div>
-            <div style="font-size:11px;font-weight:700;color:var(--muted)">STATUS PERIODE</div>
-            <div style="font-size:13.5px;font-weight:800;color:var(--text);margin-top:3px">${cycle.activePeriod ? '<span style="color:#ff2d55">Aktif Menstruasi</span>' : 'Fase Non-Pendarahan'}</div>
+            <div class="meta-k">Status</div>
+            <div class="meta-v">${cycle.activePeriod ? '<span style="color:var(--accent)">Aktif Menstruasi</span>' : 'Non-Pendarahan'}</div>
           </div>
         </div>
       </div>
 
-      <!-- TABEL RIWAYAT PERIODE SIKLUS -->
-      <div style="font-size:14px;font-weight:800;color:var(--text);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between">
-        <span>Riwayat Periode Menstruasi</span>
-        <span style="font-size:11px;font-weight:600;color:var(--muted)">Total ${periods.length} Catatan</span>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Status</th>
+              <th>Mulai</th>
+              <th>Selesai</th>
+              <th>Durasi</th>
+              <th>Jarak Siklus</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>${periodsTableRows}</tbody>
+        </table>
       </div>
-      <table class="admin-table">
-        <thead>
-          <tr>
-            <th>Status</th>
-            <th>Tanggal Mulai</th>
-            <th>Tanggal Selesai</th>
-            <th>Durasi</th>
-            <th>Jarak Siklus</th>
-            <th>Aksi</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${periodsTableRows}
-        </tbody>
-      </table>
     </div>
 
-    <!-- RIWAYAT CHECK-IN MOOD -->
     <div class="card-box">
-      <div style="font-size:14px;font-weight:800;color:var(--text);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between">
-        <span>Riwayat Check-In Mood</span>
-        <span style="font-size:11px;font-weight:600;color:var(--muted)">Total ${entries.length} Check-In</span>
+      <div class="card-hd">
+        <h3 class="card-title">Riwayat Check-In Mood</h3>
+        <span style="font-size:12px;color:var(--label-2)">${entries.length} check-in</span>
       </div>
-      <table class="admin-table">
-        <thead><tr><th>Tanggal</th><th>Mood</th><th>Intensitas</th><th>Pemicu</th><th>Catatan</th></tr></thead>
-        <tbody>
-          ${entries.length ? entries.slice(0, 15).map(e => `
-            <tr>
-              <td>${new Date(e.ts).toLocaleDateString('id-ID', {day:'numeric',month:'short',year:'numeric'})}</td>
-              <td>${e.mood ? `${e.mood.e} ${e.mood.l}` : '-'}</td>
-              <td>${e.intensity || '-'}</td>
-              <td>${(e.causes||[]).join(', ') || '-'}</td>
-              <td>${e.note || '-'}</td>
-            </tr>
-          `).join('') : '<tr><td colspan="5" style="text-align:center;padding:20px;color:var(--muted)">Belum ada check-in mood.</td></tr>'}
-        </tbody>
-      </table>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Tanggal</th><th>Mood</th><th>Intensitas</th><th>Pemicu</th><th>Catatan</th></tr></thead>
+          <tbody>
+            ${entries.length ? entries.slice(0, 15).map(e => `
+              <tr>
+                <td style="white-space:nowrap">${new Date(e.ts).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}</td>
+                <td style="font-weight:500">${e.mood ? `${e.mood.l || ''}` : '-'}</td>
+                <td>${e.intensity || '-'}</td>
+                <td>${(e.causes || []).join(', ') || '-'}</td>
+                <td style="color:var(--label-2)">${e.note || '-'}</td>
+              </tr>
+            `).join('') : '<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--label-2)">Belum ada check-in mood.</td></tr>'}
+          </tbody>
+        </table>
+      </div>
     </div>
   `;
 };
 
 // ════════════════════════════════════════
-// MODAL DETAIL HARIAN PERIODE (FLOW & SYMPTOMS)
+// MODAL DETAIL HARIAN PERIODE
 // ════════════════════════════════════════
 window.showPeriodDailyLogs = async (uid, periodId, startDate, endDate) => {
   const modal = document.getElementById('period-detail-modal');
@@ -1178,9 +2188,9 @@ window.showPeriodDailyLogs = async (uid, periodId, startDate, endDate) => {
   const sub = document.getElementById('pmodal-sub');
   const body = document.getElementById('pmodal-body');
 
-  title.textContent = `Detail Log Harian Menstruasi`;
-  sub.textContent = `Periode: ${formatDateIndo(startDate)} s/d ${endDate ? formatDateIndo(endDate) : 'Sekarang'}`;
-  body.innerHTML = `<div style="text-align:center;padding:30px;color:var(--muted)">Memuat log harian dari database...</div>`;
+  title.textContent = 'Detail Log Harian Menstruasi';
+  sub.textContent = `Periode ${formatDateIndo(startDate)} s/d ${endDate ? formatDateIndo(endDate) : 'Sekarang'}`;
+  body.innerHTML = `<div style="text-align:center;padding:28px;color:var(--label-2)">Memuat log harian...</div>`;
   modal.classList.add('show');
 
   try {
@@ -1188,47 +2198,49 @@ window.showPeriodDailyLogs = async (uid, periodId, startDate, endDate) => {
     const days = snap.docs.map(d => ({ date: d.id, ...d.data() }));
 
     if (!days.length) {
-      body.innerHTML = `<div style="text-align:center;padding:30px;color:var(--muted)">Tidak ada catatan log harian spesifik untuk periode ini.</div>`;
+      body.innerHTML = `<div style="text-align:center;padding:28px;color:var(--label-2)">Belum ada catatan harian untuk periode ini.</div>`;
       return;
     }
 
-    days.sort((a,b) => new Date(a.date) - new Date(b.date));
+    days.sort((a, b) => new Date(a.date) - new Date(b.date));
 
     body.innerHTML = `
-      <table class="admin-table">
-        <thead>
-          <tr>
-            <th>Tanggal</th>
-            <th>Aliran Darah</th>
-            <th>Tingkat Nyeri</th>
-            <th>Gejala</th>
-            <th>Catatan</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${days.map(d => {
-            const flow = d.flow || '-';
-            const flowClass = flow ? `flow-${flow.toLowerCase()}` : '';
-            const pain = typeof d.pain === 'number' ? `${d.pain}/5` : (d.pain || '-');
-            const syms = Array.isArray(d.symptoms) && d.symptoms.length
-              ? d.symptoms.map(s => `<span class="symptom-tag">${s}</span>`).join('')
-              : '-';
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Aliran</th>
+              <th>Nyeri</th>
+              <th>Gejala</th>
+              <th>Catatan</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${days.map(d => {
+              const flow = d.flow || '-';
+              const flowClass = flow ? `flow-${flow.toLowerCase()}` : '';
+              const pain = typeof d.pain === 'number' ? `${d.pain}/5` : (d.pain || '-');
+              const syms = Array.isArray(d.symptoms) && d.symptoms.length
+                ? d.symptoms.map(s => `<span class="symptom-tag">${s}</span>`).join('')
+                : '-';
 
-            return `
-              <tr>
-                <td><b>${formatDateIndo(d.date)}</b></td>
-                <td><span class="flow-badge ${flowClass}">${flow}</span></td>
-                <td>${pain}</td>
-                <td>${syms}</td>
-                <td style="font-size:11px;color:var(--text2)">${d.note || '-'}</td>
-              </tr>
-            `;
-          }).join('')}
-        </tbody>
-      </table>
+              return `
+                <tr>
+                  <td style="font-weight:600;white-space:nowrap">${formatDateIndo(d.date)}</td>
+                  <td><span class="flow-badge ${flowClass}">${flow}</span></td>
+                  <td>${pain}</td>
+                  <td>${syms}</td>
+                  <td style="color:var(--label-2)">${d.note || '-'}</td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
     `;
-  } catch(e) {
-    body.innerHTML = `<div style="color:#ff4b72;padding:20px;text-align:center">Gagal memuat log harian: ${e.message}</div>`;
+  } catch (e) {
+    body.innerHTML = `<div style="color:var(--red);padding:20px;text-align:center">Gagal memuat log harian: ${e.message}</div>`;
   }
 };
 
@@ -1238,21 +2250,19 @@ window.closePeriodModal = () => {
 };
 
 // ════════════════════════════════════════
-// OVERVIEW TAB: SIKLUS & PERIODE (ALL USERS)
+// OVERVIEW TAB: SIKLUS & PERIODE
 // ════════════════════════════════════════
 window.loadAllUsersCycleOverview = () => {
   const tbody = document.getElementById('cycle-overview-tbody');
   if (!allUsers.length) {
-    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--muted)">Belum ada data pengguna.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:28px;color:var(--label-2)">Belum ada data pengguna.</td></tr>';
     return;
   }
 
-  // Update stat cards
   document.getElementById('cy-total-users').textContent = allUsers.length;
   const activeMensCount = allUsers.filter(u => u.cycleInfo?.phase === 'mens').length;
   document.getElementById('cy-active-mens').textContent = activeMensCount;
 
-  // Avg Cycle & Duration across all users
   const withCycles = allUsers.filter(u => u.periods && u.periods.length > 0);
   if (withCycles.length > 0) {
     const avgC = Math.round(withCycles.reduce((sum, u) => sum + (u.cycleInfo?.cycleLen || 28), 0) / withCycles.length);
@@ -1267,7 +2277,7 @@ window.loadAllUsersCycleOverview = () => {
 function renderCycleOverviewRows(users) {
   const tbody = document.getElementById('cycle-overview-tbody');
   if (!users.length) {
-    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--muted)">Tidak ada data siklus yang sesuai filter.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:28px;color:var(--label-2)">Tidak ada data siklus yang sesuai filter.</td></tr>';
     return;
   }
 
@@ -1275,7 +2285,7 @@ function renderCycleOverviewRows(users) {
     const c = u.cycleInfo || calcUserCycleInfo(u.periods || []);
     let nextText = '-';
     if (c.activePeriod) {
-      nextText = '<span style="color:#ff2d55;font-weight:700">Sedang Mens</span>';
+      nextText = '<span style="color:var(--accent);font-weight:600">Sedang Mens</span>';
     } else if (c.nextPeriodDate) {
       const diff = c.daysUntilNext;
       const dTxt = diff > 0 ? `${diff} hari lagi` : diff === 0 ? 'Hari ini' : `Terlambat ${Math.abs(diff)} hari`;
@@ -1285,18 +2295,16 @@ function renderCycleOverviewRows(users) {
     return `
       <tr>
         <td>
-          <div style="font-weight:800;color:var(--text)">${u.name}</div>
-          <div style="font-size:10.5px;color:var(--muted)">${u.id.slice(0, 12)}...</div>
+          <div style="font-weight:600;color:var(--label)">${u.name}</div>
+          <div style="font-size:11.5px;color:var(--label-2)">${u.id.slice(0, 12)}...</div>
         </td>
         <td>${getPhaseBadgeHtml(c.phase, c.phaseLabel)}</td>
-        <td><b>Hari ke-${c.dayOfCycle || '-'}</b> / ${c.cycleLen || 28}</td>
+        <td>Hari ke-${c.dayOfCycle || '-'} / ${c.cycleLen || 28}</td>
         <td>${c.lastPeriod ? formatDateIndo(c.lastPeriod.startDate) : '-'}</td>
         <td>${nextText}</td>
-        <td><b>${u.periodsCount || 0}</b> Periode</td>
+        <td>${u.periodsCount || 0}</td>
         <td>
-          <button class="admin-btn" style="padding:6px 14px;font-size:11px" onclick="jumpToUserCycle('${u.id}')">
-            Lihat Siklus Pengguna →
-          </button>
+          <button type="button" class="admin-btn secondary sm" onclick="jumpToUserCycle('${u.id}')">Lihat Detail</button>
         </td>
       </tr>
     `;
@@ -1304,7 +2312,7 @@ function renderCycleOverviewRows(users) {
 }
 
 window.jumpToUserCycle = (uid) => {
-  switchTab('users', document.querySelector('.admin-nav-btn'));
+  switchTab('users');
   window.selectUser(uid);
 };
 
@@ -1323,7 +2331,7 @@ window.filterCycleOverview = () => {
 };
 
 // ════════════════════════════════════════
-// CSV EXPORT (CHECK-IN & SIKLUS)
+// CSV EXPORT
 // ════════════════════════════════════════
 window.exportUserCSV = async (uid) => {
   const user = allUsers.find(u => u.id === uid);
@@ -1342,7 +2350,7 @@ window.exportUserCSV = async (uid) => {
     const intens = e.intensity || '';
     const causes = (e.causes || []).join('; ');
     const note = (e.note || '').replace(/,/g, ' ');
-    csv += `"${tgl}","${tgl.slice(0,10)}","${mood}","${score}","${intens}","${causes}","${note}"\n`;
+    csv += `"${tgl}","${tgl.slice(0, 10)}","${mood}","${score}","${intens}","${causes}","${note}"\n`;
   });
 
   downloadCsvFile(csv, `moodly_checkin_${user?.name || uid}.csv`);
@@ -1372,55 +2380,67 @@ window.exportCycleCSV = async (uid) => {
 
 function downloadCsvFile(csvContent, filename) {
   const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-  const link = document.createElement("a");
+  const link = document.createElement('a');
   link.href = URL.createObjectURL(blob);
-  link.setAttribute("download", filename);
+  link.setAttribute('download', filename);
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
 }
 
-
+// ════════════════════════════════════════
+// ANALYTICS (REAL AGGREGATION FROM FIRESTORE)
+// ════════════════════════════════════════
 function calculateAnalytics() {
   document.getElementById('st-users').textContent = allUsers.length;
-  const totalEntries = allUsers.reduce((sum, u) => sum + (u.entriesCount || 0), 0);
-  document.getElementById('st-entries').textContent = totalEntries;
-  document.getElementById('st-avg').textContent = '4.2';
-  document.getElementById('st-streak').textContent = '7';
+  const allEntries = allUsers.flatMap(u => u.entries || []);
+  const totalPeriods = allUsers.reduce((sum, u) => sum + (u.periodsCount || 0), 0);
+
+  document.getElementById('st-entries').textContent = allEntries.length;
+  document.getElementById('st-streak').textContent = totalPeriods;
+
+  const scored = allEntries.filter(e => typeof e.mood?.s === 'number');
+  if (scored.length > 0) {
+    const avg = (scored.reduce((s, e) => s + e.mood.s, 0) / scored.length).toFixed(1);
+    document.getElementById('st-avg').textContent = avg;
+  } else {
+    document.getElementById('st-avg').textContent = '-';
+  }
 
   const bars = document.getElementById('analytics-mood-bars');
-  if (bars) {
-    bars.innerHTML = `
-      <div style="font-size:12px;font-weight:700">Senang / Bahagia (55%)</div>
-      <div style="background:#fedbe4;height:10px;border-radius:100px;overflow:hidden"><div style="background:var(--p1);width:55%;height:100%"></div></div>
-      <div style="font-size:12px;font-weight:700">Tenang / Damai (25%)</div>
-      <div style="background:#fedbe4;height:10px;border-radius:100px;overflow:hidden"><div style="background:#f59e0b;width:25%;height:100%"></div></div>
-      <div style="font-size:12px;font-weight:700">Cemas / Lelah (20%)</div>
-      <div style="background:#fedbe4;height:10px;border-radius:100px;overflow:hidden"><div style="background:#3b82f6;width:20%;height:100%"></div></div>
-    `;
+  if (!bars) return;
+
+  if (!allEntries.length) {
+    bars.innerHTML = `<div style="font-size:13px;color:var(--label-2)">Belum ada data check-in mood untuk dihitung.</div>`;
+    return;
   }
+
+  const counts = {};
+  allEntries.forEach(e => {
+    const lbl = e.mood?.l || 'Lainnya';
+    counts[lbl] = (counts[lbl] || 0) + 1;
+  });
+
+  const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  bars.innerHTML = sorted.map(([label, count]) => {
+    const pct = Math.round((count / allEntries.length) * 100);
+    return `
+      <div class="mood-bar-item">
+        <div class="mood-bar-top">
+          <span style="font-weight:500;color:var(--label)">${label}</span>
+          <span style="color:var(--label-2);font-variant-numeric:tabular-nums">${count} (${pct}%)</span>
+        </div>
+        <div class="mood-bar-track">
+          <div class="mood-bar-fill" style="width:${pct}%"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
 }
 
 // Initial Boot
 loadUsers();
 loadPasscodeSetting();
 </script>
-
-<!-- ═══════════════ MODAL DETAIL LOG HARIAN PERIODE ═══════════════ -->
-<div id="period-detail-modal" class="admin-modal-overlay" onclick="if(event.target===this)closePeriodModal()">
-  <div class="admin-modal-box">
-    <div class="admin-modal-hd">
-      <div>
-        <div class="admin-modal-title" id="pmodal-title">Detail Log Harian Menstruasi</div>
-        <div style="font-size:12px;color:var(--muted);margin-top:2px" id="pmodal-sub">Memuat tanggal...</div>
-      </div>
-      <button class="admin-modal-close" onclick="closePeriodModal()">✕</button>
-    </div>
-    <div id="pmodal-body">
-      <div style="text-align:center;padding:24px;color:var(--muted)">Memuat data harian...</div>
-    </div>
-  </div>
-</div>
-
 </body>
 </html>
