@@ -120,6 +120,30 @@
   <!-- iOS Weather, UV Index & Air Quality Widget -->
   <div id="weather-widget-wrap"></div>
 
+  <!-- Gratitude Jar / Time Capsule & Monthly Wrapped Entry Strip -->
+  <div class="pos-feature-grid">
+    <button type="button" id="gratitude-home-btn" class="pos-card" onclick="window._openGratitudeModal('jar')">
+      <div class="pos-card-top">
+        <div class="pos-ic" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5C1.2 9.5 2.7 5.5 6.4 5.5c2 0 3.4 1.1 4.1 2.2.7-1.1 2.1-2.2 4.1-2.2 3.7 0 5.2 4 3.4 7-2.5 4.15-9 8.5-9 8.5z"/></svg>
+        </div>
+        <span class="pos-badge-dot" style="display:none" aria-hidden="true"></span>
+      </div>
+      <div class="pos-title">Syukur &amp; Kapsul</div>
+      <div class="pos-sub">Tulis syukur &amp; surat masa depan</div>
+    </button>
+
+    <button type="button" class="pos-card" onclick="window._openWrappedModal()">
+      <div class="pos-card-top">
+        <div class="pos-ic" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>
+        </div>
+      </div>
+      <div class="pos-title">Monthly Wrapped</div>
+      <div class="pos-sub">Rangkuman bulanan 9:16</div>
+    </button>
+  </div>
+
   <!-- Statistics Row -->
   <div class="stats">
     <div class="scard">
@@ -303,6 +327,14 @@
       </svg>
     </div>
   </div>
+
+  <button type="button" class="ins-wrapped-bar" onclick="window._openWrappedModal()">
+    <div>
+      <div class="ins-wr-title">Monthly Wrapped</div>
+      <div class="ins-wr-sub">Lihat rangkuman bulanan &amp; bagikan ke IG Story 9:16</div>
+    </div>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
 
   <div class="chart-card">
     <div class="card-ttl">
@@ -646,6 +678,67 @@
       </div>
     </div>
     <div id="wx-modal-body" class="wx-modal-body"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ GRATITUDE JAR & TIME CAPSULE MODAL (iOS BOTTOM SHEET) ═══════════════ -->
+<div id="gratitude-modal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="grat-modal-title" onclick="if(event.target===this)window._closeGratitudeModal()">
+  <div class="modal-sheet grat-sheet">
+    <div class="sh-handle"></div>
+    <div class="wx-sheet-hd">
+      <div>
+        <h2 class="wx-sheet-title" id="grat-modal-title">Ruang Syukur</h2>
+        <div class="wx-sheet-sub">Toples Syukur &amp; Kapsul Waktu</div>
+      </div>
+      <button type="button" class="wx-icon-btn" aria-label="Tutup" onclick="window._closeGratitudeModal()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="grat-segmented" role="tablist">
+      <button type="button" class="grat-seg-btn active" data-tab="jar" onclick="window._switchGratTab('jar')">Toples Syukur</button>
+      <button type="button" class="grat-seg-btn" data-tab="capsule" onclick="window._switchGratTab('capsule')">Kapsul Waktu</button>
+    </div>
+
+    <div id="grat-modal-body" class="wx-modal-body"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ MONTHLY WRAPPED 9:16 MODAL (iOS BOTTOM SHEET) ═══════════════ -->
+<div id="wrapped-modal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="wr-modal-title" onclick="if(event.target===this)window._closeWrappedModal()">
+  <div class="modal-sheet wr-sheet">
+    <div class="sh-handle"></div>
+    <div class="wx-sheet-hd">
+      <div>
+        <h2 class="wx-sheet-title" id="wr-modal-title">Monthly Wrapped</h2>
+        <div class="wx-sheet-sub">Kartu rangkuman 9:16 untuk IG Story</div>
+      </div>
+      <button type="button" class="wx-icon-btn" aria-label="Tutup" onclick="window._closeWrappedModal()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="wr-month-nav">
+      <button type="button" class="wx-icon-btn" aria-label="Bulan sebelumnya" onclick="window._shiftWrappedMonth(-1)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div id="wr-month-lbl" class="wr-month-lbl">Desember 2026</div>
+      <button type="button" class="wx-icon-btn" aria-label="Bulan berikutnya" onclick="window._shiftWrappedMonth(1)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+
+    <div id="wr-canvas-host" class="wr-canvas-host"></div>
+
+    <div class="wr-color-wrap">
+      <span class="wr-color-lbl">Warna Latar</span>
+      <div id="wr-color-row" class="wr-color-row"></div>
+    </div>
+
+    <div id="wr-actions-row" class="wr-actions-row">
+      <button type="button" class="grat-sec-btn" style="flex:1" onclick="window._downloadWrapped()">Simpan 9:16</button>
+      <button type="button" class="grat-primary-btn" style="flex:1.2" onclick="window._shareWrapped()">Bagikan ke Story</button>
+    </div>
   </div>
 </div>
 

@@ -23,6 +23,8 @@ import { openStories, closeStories } from './stories.js';
 import { initSafePlace } from './safeplace.js';
 import { initReminders, renderReminderWidget } from './reminder.js';
 import { initWeather } from './weather.js';
+import { initGratitude } from './gratitude.js';
+import { initWrapped } from './wrapped.js';
 
 /* ════════════════
    GLOBAL STATE
@@ -70,6 +72,8 @@ async function boot() {
   await initCycle();
   initReminders();
   initWeather();
+  initGratitude();
+  initWrapped(() => entries);
 
   // Build static UI
   buildCheckinUI();
