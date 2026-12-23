@@ -117,6 +117,9 @@
   <!-- Cycle banner -->
   <div id="home-cycle-banner" class="cycle-banner none" onclick="window._showScreen('cycle')"></div>
 
+  <!-- iOS Weather, UV Index & Air Quality Widget -->
+  <div id="weather-widget-wrap"></div>
+
   <!-- Statistics Row -->
   <div class="stats">
     <div class="scard">
@@ -618,6 +621,31 @@
     <div class="streak-milestones-list" id="sm-milestones-list"></div>
 
     <button class="cta pink" style="margin-top:14px" onclick="window._closeStreakModal()">Tutup</button>
+  </div>
+</div>
+
+<!-- ═══════════════ WEATHER, UV & AIR QUALITY MODAL (iOS BOTTOM SHEET) ═══════════════ -->
+<div id="weather-modal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="wx-modal-city" onclick="if(event.target===this)window._closeWeatherModal()">
+  <div class="modal-sheet wx-sheet">
+    <div class="sh-handle"></div>
+    <div class="wx-sheet-hd">
+      <div>
+        <h2 class="wx-sheet-title" id="wx-modal-city">Bandung</h2>
+        <div class="wx-sheet-sub" id="wx-modal-sub">Prakiraan Cuaca &amp; Udara</div>
+      </div>
+      <div class="wx-sheet-actions">
+        <button type="button" class="wx-icon-btn" aria-label="Ubah lokasi" onclick="window._toggleWeatherLoc()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </button>
+        <button type="button" class="wx-icon-btn" aria-label="Muat ulang cuaca" onclick="window._refreshWeather(true)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        </button>
+        <button type="button" class="wx-icon-btn" aria-label="Tutup" onclick="window._closeWeatherModal()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="wx-modal-body" class="wx-modal-body"></div>
   </div>
 </div>
 

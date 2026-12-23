@@ -22,6 +22,7 @@ import { initNearby, findNearby, filterNearby, refreshNearby, searchNearby } fro
 import { openStories, closeStories } from './stories.js';
 import { initSafePlace } from './safeplace.js';
 import { initReminders, renderReminderWidget } from './reminder.js';
+import { initWeather } from './weather.js';
 
 /* ════════════════
    GLOBAL STATE
@@ -68,6 +69,7 @@ async function boot() {
   // Load cycle data
   await initCycle();
   initReminders();
+  initWeather();
 
   // Build static UI
   buildCheckinUI();
