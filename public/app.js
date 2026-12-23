@@ -25,6 +25,7 @@ import { initReminders, renderReminderWidget } from './reminder.js';
 import { initWeather } from './weather.js';
 import { initGratitude } from './gratitude.js';
 import { initWrapped } from './wrapped.js';
+import { initLopi } from './lopi.js';
 
 /* ════════════════
    GLOBAL STATE
@@ -74,6 +75,7 @@ async function boot() {
   initWeather();
   initGratitude();
   initWrapped(() => entries);
+  initLopi();
 
   // Build static UI
   buildCheckinUI();

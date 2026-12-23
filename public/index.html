@@ -103,13 +103,15 @@
     </div>
   </div>
 
-  <!-- Special Birthday Date Card (Pure cardinv.png with overlaid text) -->
-  <div class="cardinv-wrap" id="home-date-pill" onclick="window._openDateInvitation()">
-    <img src="img/cardinv.png" alt="Coming Soon 2027" class="cardinv-img">
-    <div class="cardinv-overlay">
-      <div class="cardinv-title">Coming Soon 2027</div>
+  <!-- Lopi Reminder & 2027 Countdown Widget -->
+  <button type="button" class="cardinv-wrap lopi-banner-wrap" id="home-date-pill" onclick="window._openLopiModal()" aria-label="Buka Pengingat dan Rencana 2027">
+    <img src="img/lopi-reminder.png" alt="Lopi Pengingat 2027" class="cardinv-img">
+    <div class="lopi-overlay">
+      <div class="lopi-b-tag" id="lopi-banner-title">Menuju 2027</div>
+      <div class="lopi-b-count" id="lopi-banner-count">9 hari lagi</div>
+      <div class="lopi-b-tip" id="lopi-banner-tip">Lopi ingetin: jangan lupa istirahat ya</div>
     </div>
-  </div>
+  </button>
 
   <!-- Daily Reminder & Task Automation -->
   <div id="reminder-widget-wrap"></div>
@@ -125,7 +127,7 @@
     <button type="button" id="gratitude-home-btn" class="pos-card" onclick="window._openGratitudeModal('jar')">
       <div class="pos-card-top">
         <div class="pos-ic" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5C1.2 9.5 2.7 5.5 6.4 5.5c2 0 3.4 1.1 4.1 2.2.7-1.1 2.1-2.2 4.1-2.2 3.7 0 5.2 4 3.4 7-2.5 4.15-9 8.5-9 8.5z"/></svg>
+          <img src="img/3d/3d-heart.png" alt="" width="24" height="24" class="pos-3d-ic">
         </div>
         <span class="pos-badge-dot" style="display:none" aria-hidden="true"></span>
       </div>
@@ -136,7 +138,7 @@
     <button type="button" class="pos-card" onclick="window._openWrappedModal()">
       <div class="pos-card-top">
         <div class="pos-ic" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>
+          <img src="img/3d/3d-calendar.png" alt="" width="24" height="24" class="pos-3d-ic">
         </div>
       </div>
       <div class="pos-title">Monthly Wrapped</div>
@@ -739,6 +741,23 @@
       <button type="button" class="grat-sec-btn" style="flex:1" onclick="window._downloadWrapped()">Simpan 9:16</button>
       <button type="button" class="grat-primary-btn" style="flex:1.2" onclick="window._shareWrapped()">Bagikan ke Story</button>
     </div>
+  </div>
+</div>
+
+<!-- ═══════════════ LOPI REMINDER & WISHLIST 2027 MODAL ═══════════════ -->
+<div id="lopi-modal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="lopi-modal-title" onclick="if(event.target===this)window._closeLopiModal()">
+  <div class="modal-sheet grat-sheet">
+    <div class="sh-handle"></div>
+    <div class="wx-sheet-hd">
+      <div>
+        <h2 class="wx-sheet-title" id="lopi-modal-title">Pengingat Lopi</h2>
+        <div class="wx-sheet-sub">Countdown &amp; Rencana 2027</div>
+      </div>
+      <button type="button" class="wx-icon-btn" aria-label="Tutup" onclick="window._closeLopiModal()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="lopi-modal-body" class="wx-modal-body"></div>
   </div>
 </div>
 
