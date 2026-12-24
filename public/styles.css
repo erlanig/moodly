@@ -6611,3 +6611,33 @@ html, body {
   color: #8e8e93;
   margin-top: 10px;
 }
+
+.spin-custom-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.spin-custom-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  font-size: 12px;
+  font-weight: 500;
+  color: #1c1c1e;
+}
+
+.spin-custom-pill button {
+  border: none;
+  background: transparent;
+  color: #8e8e93;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}

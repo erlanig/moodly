@@ -1,44 +1,70 @@
 /* ═══════════════════════════════════════
    MOODLY — spin.js
-   Location-Based Food, Snack & Place Spinner (Max 15km)
-   Live data via OpenStreetMap Overpass API + Google Maps links
+   Instant Food, Cafe/Snack & Activity Spinner
+   + Custom user items + Direct Google Maps nearby search
    ═══════════════════════════════════════ */
 
-const WEATHER_LOC_KEY = 'moodly_weather_loc_v1';
-const SPIN_CACHE_KEY  = 'moodly_spin_places_v1';
+const WEATHER_LOC_KEY  = 'moodly_weather_loc_v1';
+const CUSTOM_SPIN_KEY  = 'moodly_spin_custom_v1';
 
 const CATEGORIES = [
-  { id: 'all',     label: 'Semua' },
-  { id: 'food',    label: 'Makanan' },
-  { id: 'cafe',    label: 'Kafe & Jajanan' },
-  { id: 'hangout', label: 'Tempat Jalan' }
+  { id: 'all',      label: 'Semua' },
+  { id: 'food',     label: 'Makanan' },
+  { id: 'cafe',     label: 'Kafe & Jajan' },
+  { id: 'activity', label: 'Aktivitas' }
 ];
 
-const RADII_KM = [3, 5, 10, 15];
+const DEFAULT_ITEMS = [
+  // Makanan
+  { name: 'Sushi',                 cat: 'food',     hint: 'Cocok buat makan enak & santai' },
+  { name: 'Ramen',                 cat: 'food',     hint: 'Kuah hangat bikin mood naik' },
+  { name: 'Sate Ayam / Maranggi',  cat: 'food',     hint: 'Gurih manis paling pas sore atau malam' },
+  { name: 'Bakso & Mie Ayam',      cat: 'food',     hint: 'Comfort food yang selalu aman' },
+  { name: 'Nasi Padang',           cat: 'food',     hint: 'Porsi puas dengan bumbu mantap' },
+  { name: 'Dimsum',                cat: 'food',     hint: 'Ringan, hangat, enak buat sharing' },
+  { name: 'Korean BBQ / Grill',    cat: 'food',     hint: 'Seru buat makan bareng pelan-pelan' },
+  { name: 'Ayam Geprek / Penyet',  cat: 'food',     hint: 'Pedas segar bikin melek' },
+  { name: 'Pizza & Pasta',         cat: 'food',     hint: 'Enak dinikmati sambil ngobrol santai' },
+  { name: 'Steak',                 cat: 'food',     hint: 'Self-reward spesial hari ini' },
+  { name: 'Mie Pedas / Mie Yamin', cat: 'food',     hint: 'Cepat, gurih, dan bikin nagih' },
+  { name: 'Shabu-Shabu',           cat: 'food',     hint: 'Hangat dan segar untuk cuaca dingin' },
+  { name: 'Soto / Sop Buntut',     cat: 'food',     hint: 'Berkuah hangat dan menenangkan' },
+  { name: 'Rice Bowl / Teriyaki',  cat: 'food',     hint: 'Praktis, rapi, dan mengenyangkan' },
+  { name: 'Nasi Goreng Spesial',   cat: 'food',     hint: 'Pilihan klasik anti gagal' },
+  { name: 'Bebek / Ayam Bakar',    cat: 'food',     hint: 'Harum smoky dengan sambal segar' },
 
-// Curated Bandung fallback if Overpass API is temporarily busy/offline
-const BANDUNG_FALLBACK = [
-  { name: 'Giur Bistro', cat: 'food', area: 'Jl. Aria Jipang, Bandung', lat: -6.9009, lon: 107.6143 },
-  { name: 'Kopi Toko Djawa', cat: 'cafe', area: 'Braga, Bandung', lat: -6.9178, lon: 107.6095 },
-  { name: 'Two Hands Full', cat: 'cafe', area: 'Sukajadi, Bandung', lat: -6.8902, lon: 107.5974 },
-  { name: 'Sate Maulana Yusuf', cat: 'food', area: 'Citarum, Bandung', lat: -6.9022, lon: 107.6184 },
-  { name: 'Batagor Kingsley', cat: 'food', area: 'Veteran, Bandung', lat: -6.9199, lon: 107.6152 },
-  { name: 'Sejiwa Coffee', cat: 'cafe', area: 'Progo, Bandung', lat: -6.9057, lon: 107.6161 },
-  { name: 'Taman Hutan Raya Ir. H. Djuanda', cat: 'hangout', area: 'Dago Pakar, Bandung', lat: -6.8586, lon: 107.6326 },
-  { name: 'Braga City Walk & Jalan Braga', cat: 'hangout', area: 'Braga, Bandung', lat: -6.9175, lon: 107.6094 },
-  { name: 'Mie Naripan', cat: 'food', area: 'Naripan, Bandung', lat: -6.9204, lon: 107.6147 },
-  { name: 'Kopi Kisah Manis', cat: 'cafe', area: 'Abdul Rahman Saleh, Bandung', lat: -6.9094, lon: 107.5902 },
-  { name: 'Hummingbird Eatery', cat: 'food', area: 'Progo, Bandung', lat: -6.9052, lon: 107.6165 },
-  { name: 'Kiara Artha Park', cat: 'hangout', area: 'Kiaracondong, Bandung', lat: -6.9160, lon: 107.6416 }
+  // Kafe & Jajan
+  { name: 'Matcha Latte & Pastry', cat: 'cafe',     hint: 'Manis lembut untuk recharge energi' },
+  { name: 'Kopi Susu Gula Aren',   cat: 'cafe',     hint: 'Teman santai di kafe favorit' },
+  { name: 'Croissant & Bakery',    cat: 'cafe',     hint: 'Wangi butter dan hangat' },
+  { name: 'Gelato / Es Krim',      cat: 'cafe',     hint: 'Dingin manis penghilang penat' },
+  { name: 'Batagor & Siomay',      cat: 'cafe',     hint: 'Jajanan klasik dengan bumbu kacang' },
+  { name: 'Seblak',                cat: 'cafe',     hint: 'Pedas gurih buat mood booster' },
+  { name: 'Martabak Manis',        cat: 'cafe',     hint: 'Camilan malam paling nikmat' },
+  { name: 'Boba / Milk Tea',       cat: 'cafe',     hint: 'Segar dan manis untuk siang hari' },
+  { name: 'Donut & Cookies',       cat: 'cafe',     hint: 'Camilan ringan teman ngobrol' },
+  { name: 'Toast & Sandwich',      cat: 'cafe',     hint: 'Cukup mengenyangkan tanpa terlalu berat' },
+  { name: 'Waffle / Churros',      cat: 'cafe',     hint: 'Renyah manis cocok buat sore hari' },
+  { name: 'Es Buah / Dessert Bowl',cat: 'cafe',     hint: 'Segar dan ringan' },
+
+  // Aktivitas
+  { name: 'Jalan Sore di Taman',   cat: 'activity', hint: 'Cari udara segar dan lihat langit sore' },
+  { name: 'Nonton Bioskop',        cat: 'activity', hint: 'Lepas penat sejenak di layar lebar' },
+  { name: 'Photobox / Hunting Foto', cat: 'activity', hint: 'Simpan kenangan baru buat IG Story' },
+  { name: 'Ngopi & Baca Buku',     cat: 'activity', hint: 'Waktu tenang berkualitas tanpa buru-buru' },
+  { name: 'Main Arcade / Bowling', cat: 'activity', hint: 'Aktivitas seru biar ketawa bareng' },
+  { name: 'Jalan-jalan di Mall',   cat: 'activity', hint: 'Window shopping santai dan cari jajan' },
+  { name: 'Piknik Santai',         cat: 'activity', hint: 'Bawa camilan dan duduk santai di luar' },
+  { name: 'Kunjungi Galeri / Museum', cat: 'activity', hint: 'Cari inspirasi visual yang tenang' },
+  { name: 'Masak Bareng di Rumah', cat: 'activity', hint: 'Coba resep baru yang simpel' },
+  { name: 'Jogging / Olahraga Ringan', cat: 'activity', hint: 'Gerak sebentar biar badan segar' },
+  { name: 'Main Board Game / Kafe', cat: 'activity', hint: 'Seru untuk isi waktu akhir pekan' },
+  { name: 'Night Ride & Cari Jajan', cat: 'activity', hint: 'Keliling santai menikmati suasana malam' }
 ];
 
 let spinState = {
   loc: loadCurrentLoc(),
   cat: 'all',
-  radiusKm: 15,
-  loading: false,
-  places: [],
-  sourceNote: '',
   spinning: false,
   picked: null,
   rollingName: ''
@@ -49,20 +75,24 @@ function loadCurrentLoc() {
     const raw = localStorage.getItem(WEATHER_LOC_KEY);
     if (raw) {
       const p = JSON.parse(raw);
-      if (p && typeof p.lat === 'number' && typeof p.lon === 'number') return p;
+      if (p && p.name) return p;
     }
   } catch {}
   return { name: 'Bandung', lat: -6.9175, lon: 107.6191 };
 }
 
-function haversineKm(lat1, lon1, lat2, lon2) {
-  const R = 6371;
-  const dLat = (lat2 - lat1) * Math.PI / 180;
-  const dLon = (lon2 - lon1) * Math.PI / 180;
-  const a = Math.sin(dLat / 2) ** 2 +
-            Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-            Math.sin(dLon / 2) ** 2;
-  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+function loadCustomItems() {
+  try {
+    const raw = localStorage.getItem(CUSTOM_SPIN_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveCustomItems(list) {
+  try { localStorage.setItem(CUSTOM_SPIN_KEY, JSON.stringify(list)); } catch {}
 }
 
 function escapeHtml(str) {
@@ -73,134 +103,28 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
-function classifyOsmTag(tags) {
-  const a = tags?.amenity || '';
-  const l = tags?.leisure || '';
-  const t = tags?.tourism || '';
-  if (['cafe', 'ice_cream', 'bakery'].includes(a) || tags?.shop === 'bakery') return 'cafe';
-  if (['park', 'garden'].includes(l) || ['viewpoint', 'attraction', 'museum'].includes(t)) return 'hangout';
-  return 'food';
-}
-
 function catLabel(id) {
-  if (id === 'food') return 'Makanan & Resto';
-  if (id === 'cafe') return 'Kafe & Jajanan';
-  if (id === 'hangout') return 'Tempat Jalan';
-  return 'Rekomendasi';
+  if (id === 'food') return 'Makanan';
+  if (id === 'cafe') return 'Kafe & Jajan';
+  if (id === 'activity') return 'Aktivitas';
+  return 'Pilihan';
 }
 
-/* ─── FETCH REAL PLACES WITHIN RADIUS (MAX 15 KM) ─── */
-async function fetchNearbyPlaces(force = false) {
-  spinState.loc = loadCurrentLoc();
-  const { lat, lon, name } = spinState.loc;
-  const radiusM = Math.min(15, Math.max(1, spinState.radiusKm)) * 1000;
-  const cacheKey = `${lat.toFixed(2)}_${lon.toFixed(2)}_${spinState.radiusKm}`;
-
-  if (!force) {
-    try {
-      const raw = localStorage.getItem(SPIN_CACHE_KEY);
-      if (raw) {
-        const c = JSON.parse(raw);
-        if (c && c.key === cacheKey && (Date.now() - c.ts) < 30 * 60 * 1000 && Array.isArray(c.places) && c.places.length) {
-          spinState.places = c.places;
-          spinState.sourceNote = `${c.places.length} tempat dalam radius ${spinState.radiusKm} km dari ${name}`;
-          renderSpinModal();
-          return;
-        }
-      }
-    } catch {}
-  }
-
-  spinState.loading = true;
-  renderSpinModal();
-
-  const query = `
-    [out:json][timeout:12];
-    (
-      node["amenity"~"restaurant|cafe|fast_food|ice_cream|food_court"]["name"](around:${radiusM},${lat},${lon});
-      node["shop"="bakery"]["name"](around:${radiusM},${lat},${lon});
-      node["leisure"="park"]["name"](around:${radiusM},${lat},${lon});
-      node["tourism"~"attraction|viewpoint"]["name"](around:${radiusM},${lat},${lon});
-    );
-    out body 80;
-  `;
-
-  try {
-    const res = await fetch('https://overpass-api.de/api/interpreter', {
-      method: 'POST',
-      body: 'data=' + encodeURIComponent(query),
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
-    });
-    if (!res.ok) throw new Error('Overpass busy');
-    const json = await res.json();
-    const seen = new Set();
-    const places = [];
-
-    (json.elements || []).forEach(el => {
-      const pname = (el.tags?.name || '').trim();
-      if (!pname || seen.has(pname.toLowerCase())) return;
-      seen.add(pname.toLowerCase());
-      const dist = haversineKm(lat, lon, el.lat, el.lon);
-      if (dist <= spinState.radiusKm) {
-        places.push({
-          name: pname,
-          cat: classifyOsmTag(el.tags),
-          area: el.tags?.['addr:street'] || el.tags?.['addr:suburb'] || name,
-          lat: el.lat,
-          lon: el.lon,
-          distKm: Number(dist.toFixed(1))
-        });
-      }
-    });
-
-    if (places.length >= 3) {
-      spinState.places = places;
-      spinState.sourceNote = `${places.length} tempat ditemukan dalam radius ${spinState.radiusKm} km dari ${name}`;
-      try {
-        localStorage.setItem(SPIN_CACHE_KEY, JSON.stringify({ key: cacheKey, ts: Date.now(), places }));
-      } catch {}
-    } else {
-      throw new Error('Few results');
-    }
-  } catch {
-    // Fallback to curated Bandung list if near Bandung, or generic suggestions
-    const nearBandung = haversineKm(lat, lon, -6.9175, 107.6191) <= 30;
-    if (nearBandung) {
-      spinState.places = BANDUNG_FALLBACK.map(p => ({
-        ...p,
-        distKm: Number(haversineKm(lat, lon, p.lat, p.lon).toFixed(1))
-      })).filter(p => p.distKm <= spinState.radiusKm);
-      spinState.sourceNote = `Daftar kurasi populer sekitar Bandung (maks. ${spinState.radiusKm} km)`;
-    } else {
-      spinState.places = [
-        { name: `Kuliner Populer di ${name}`, cat: 'food', area: name, distKm: null },
-        { name: `Coffee Shop Nyaman di ${name}`, cat: 'cafe', area: name, distKm: null },
-        { name: `Bakso & Mie Ayam Terdekat di ${name}`, cat: 'food', area: name, distKm: null },
-        { name: `Jajanan Manis & Dessert di ${name}`, cat: 'cafe', area: name, distKm: null },
-        { name: `Taman & Tempat Santai di ${name}`, cat: 'hangout', area: name, distKm: null }
-      ];
-      spinState.sourceNote = `Saran cepat sekitar ${name} (buka langsung di Google Maps)`;
-    }
-  }
-
-  spinState.loading = false;
-  renderSpinModal();
+function getAllItems() {
+  return [...loadCustomItems(), ...DEFAULT_ITEMS];
 }
 
 function getFilteredPool() {
-  if (spinState.cat === 'all') return spinState.places;
-  const sub = spinState.places.filter(p => p.cat === spinState.cat);
-  return sub.length ? sub : spinState.places;
+  const all = getAllItems();
+  if (spinState.cat === 'all') return all;
+  return all.filter(i => i.cat === spinState.cat);
 }
 
-/* ─── SPIN ANIMATION ─── */
+/* ─── INSTANT SMOOTH SPIN ─── */
 function runSpin() {
-  if (spinState.spinning || spinState.loading) return;
+  if (spinState.spinning) return;
   const pool = getFilteredPool();
-  if (!pool.length) {
-    fetchNearbyPlaces(true);
-    return;
-  }
+  if (!pool.length) return;
 
   spinState.spinning = true;
   spinState.picked = null;
@@ -213,7 +137,7 @@ function runSpin() {
     renderSpinModal();
     step++;
     if (step < totalSteps) {
-      const delay = 55 + step * 14; // Smooth ease-out slowdown
+      const delay = 45 + step * 14;
       setTimeout(tick, delay);
     } else {
       spinState.spinning = false;
@@ -224,35 +148,28 @@ function runSpin() {
   tick();
 }
 
-function useGpsForSpin() {
-  if (!navigator.geolocation) {
-    if (window._moodlyToast) window._moodlyToast('Browser tidak mendukung GPS.');
-    return;
-  }
-  if (window._moodlyToast) window._moodlyToast('Mendeteksi lokasimu...');
-  navigator.geolocation.getCurrentPosition(
-    async (pos) => {
-      const lat = pos.coords.latitude;
-      const lon = pos.coords.longitude;
-      let name = 'Lokasimu';
-      try {
-        const res = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=id`);
-        if (res.ok) {
-          const g = await res.json();
-          name = g.city || g.locality || g.principalSubdivision || 'Lokasimu';
-        }
-      } catch {}
-      const newLoc = { name, lat, lon };
-      spinState.loc = newLoc;
-      try { localStorage.setItem(WEATHER_LOC_KEY, JSON.stringify(newLoc)); } catch {}
-      spinState.picked = null;
-      fetchNearbyPlaces(true);
-    },
-    () => {
-      if (window._moodlyToast) window._moodlyToast('Izin GPS ditolak. Menggunakan lokasi tersimpan.');
-    },
-    { timeout: 8000 }
-  );
+function addCustomSpinItem() {
+  const inp = document.getElementById('spin-custom-in');
+  const name = (inp?.value || '').trim();
+  if (!name) return;
+  const cat = spinState.cat === 'all' ? 'food' : spinState.cat;
+  const list = loadCustomItems();
+  list.unshift({
+    id: 'cs_' + Date.now(),
+    name,
+    cat,
+    hint: 'Pilihan favoritmu sendiri',
+    custom: true
+  });
+  saveCustomItems(list);
+  renderSpinModal();
+  if (window._moodlyToast) window._moodlyToast(`"${name}" ditambahkan ke daftar spin.`);
+}
+
+function deleteCustomSpinItem(id) {
+  saveCustomItems(loadCustomItems().filter(x => x.id !== id));
+  if (spinState.picked?.id === id) spinState.picked = null;
+  renderSpinModal();
 }
 
 /* ─── MODAL RENDERING ─── */
@@ -261,22 +178,17 @@ function renderSpinModal() {
   if (!body) return;
 
   const pool = getFilteredPool();
-  const mapsQuery = spinState.picked
-    ? encodeURIComponent(`${spinState.picked.name} ${spinState.loc.name}`)
-    : '';
-  const mapsUrl = spinState.picked
-    ? `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`
-    : '#';
+  const customList = loadCustomItems();
+  const cityName = spinState.loc?.name || 'terdekat';
+
+  let mapsUrl = '#';
+  if (spinState.picked) {
+    const q = encodeURIComponent(`${spinState.picked.name} terdekat ${cityName}`);
+    mapsUrl = `https://www.google.com/maps/search/?api=1&query=${q}`;
+  }
 
   let stageHtml = '';
-  if (spinState.loading) {
-    stageHtml = `
-      <div class="spin-stage">
-        <div class="spin-stage-k">Mencari tempat sekitar ${escapeHtml(spinState.loc.name)}...</div>
-        <div class="spin-stage-v" style="font-size:15px;color:#6e6e73">Radius maksimal ${spinState.radiusKm} km</div>
-      </div>
-    `;
-  } else if (spinState.spinning) {
+  if (spinState.spinning) {
     stageHtml = `
       <div class="spin-stage rolling">
         <div class="spin-stage-k">Mengacak pilihan...</div>
@@ -287,54 +199,59 @@ function renderSpinModal() {
     const p = spinState.picked;
     stageHtml = `
       <div class="spin-stage picked">
-        <div class="spin-stage-k">${catLabel(p.cat)}${p.distKm != null ? ` · ${p.distKm} km` : ''}</div>
+        <div class="spin-stage-k">${catLabel(p.cat)}</div>
         <div class="spin-stage-v">${escapeHtml(p.name)}</div>
-        <div class="spin-stage-area">${escapeHtml(p.area || spinState.loc.name)}</div>
-        <a href="${mapsUrl}" target="_blank" rel="noopener" class="spin-maps-btn">Buka di Google Maps</a>
+        <div class="spin-stage-area">${escapeHtml(p.hint || '')}</div>
+        <a href="${mapsUrl}" target="_blank" rel="noopener" class="spin-maps-btn">
+          Cari ${escapeHtml(p.name)} di Google Maps
+        </a>
       </div>
     `;
   } else {
     stageHtml = `
       <div class="spin-stage">
-        <div class="spin-stage-k">Bingung mau makan atau jalan ke mana?</div>
-        <div class="spin-stage-v" style="font-size:17px">Tekan Putar untuk pilih otomatis</div>
-        <div class="spin-stage-area">${pool.length} pilihan siap diacak di sekitar ${escapeHtml(spinState.loc.name)}</div>
+        <div class="spin-stage-k">Bingung mau makan, jajan, atau ngapain?</div>
+        <div class="spin-stage-v" style="font-size:17px">Tekan Putar untuk pilih acak</div>
+        <div class="spin-stage-area">${pool.length} ide siap diputar</div>
       </div>
     `;
   }
 
-  body.innerHTML = `
-    <div class="spin-loc-bar">
-      <div class="spin-loc-left">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        <span>${escapeHtml(spinState.loc.name)} · Maks. ${spinState.radiusKm} km</span>
-      </div>
-      <button type="button" class="spin-gps-mini" onclick="window._useGpsForSpin()">Deteksi GPS</button>
-    </div>
-
-    <div class="spin-filter-lbl">Kategori</div>
-    <div class="grat-cat-row" style="margin-top:4px">
-      ${CATEGORIES.map(c => `
-        <button type="button" class="grat-cat-chip ${c.id === spinState.cat ? 'active' : ''}" onclick="window._setSpinCat('${c.id}')">${c.label}</button>
+  const customHtml = customList.length ? `
+    <div class="spin-custom-tags">
+      ${customList.map(c => `
+        <span class="spin-custom-pill">
+          ${escapeHtml(c.name)}
+          <button type="button" aria-label="Hapus ${escapeHtml(c.name)}" onclick="window._deleteCustomSpinItem('${c.id}')">×</button>
+        </span>
       `).join('')}
     </div>
+  ` : '';
 
-    <div class="spin-filter-lbl">Radius Jarak</div>
-    <div class="grat-cat-row" style="margin-top:4px;margin-bottom:14px">
-      ${RADII_KM.map(km => `
-        <button type="button" class="grat-cat-chip ${km === spinState.radiusKm ? 'active' : ''}" onclick="window._setSpinRadius(${km})">${km} km</button>
+  body.innerHTML = `
+    <div class="spin-filter-lbl">Kategori Spin</div>
+    <div class="grat-cat-row" style="margin-top:6px;margin-bottom:14px">
+      ${CATEGORIES.map(c => `
+        <button type="button" class="grat-cat-chip ${c.id === spinState.cat ? 'active' : ''}" onclick="window._setSpinCat('${c.id}')">${c.label}</button>
       `).join('')}
     </div>
 
     ${stageHtml}
 
     <div class="foc-controls" style="margin-top:14px">
-      <button type="button" class="grat-primary-btn" onclick="window._runSpin()" ${spinState.spinning || spinState.loading ? 'disabled' : ''}>
+      <button type="button" class="grat-primary-btn" onclick="window._runSpin()" ${spinState.spinning ? 'disabled' : ''}>
         ${spinState.spinning ? 'Memutar...' : spinState.picked ? 'Putar Lagi' : 'Putar Pilihan'}
       </button>
     </div>
 
-    ${spinState.sourceNote ? `<div class="spin-src-note">${escapeHtml(spinState.sourceNote)}</div>` : ''}
+    <div class="grat-form-box" style="margin-top:14px;margin-bottom:0">
+      <label for="spin-custom-in" class="grat-lbl">Tambah Pilihan Sendiri</label>
+      <div class="lopi-add-row" style="margin-bottom:0">
+        <input type="text" id="spin-custom-in" class="grat-input" maxlength="40" placeholder="Misal: Seblak, Sushi Tei, Nonton..." onkeydown="if(event.key==='Enter')window._addCustomSpinItem()">
+        <button type="button" class="lopi-add-btn" onclick="window._addCustomSpinItem()">Tambah</button>
+      </div>
+      ${customHtml}
+    </div>
   `;
 }
 
@@ -344,7 +261,6 @@ export function openSpinModal() {
     modal.classList.add('open');
     spinState.loc = loadCurrentLoc();
     renderSpinModal();
-    if (!spinState.places.length) fetchNearbyPlaces(false);
   }
 }
 
@@ -359,19 +275,13 @@ function setSpinCat(cat) {
   renderSpinModal();
 }
 
-function setSpinRadius(km) {
-  spinState.radiusKm = Math.min(15, km);
-  spinState.picked = null;
-  fetchNearbyPlaces(true);
-}
-
 export function initSpin() {
   window._openSpinModal = openSpinModal;
   window._closeSpinModal = closeSpinModal;
   window._setSpinCat = setSpinCat;
-  window._setSpinRadius = setSpinRadius;
   window._runSpin = runSpin;
-  window._useGpsForSpin = useGpsForSpin;
+  window._addCustomSpinItem = addCustomSpinItem;
+  window._deleteCustomSpinItem = deleteCustomSpinItem;
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeSpinModal();
