@@ -1110,7 +1110,13 @@
     <div class="pc-key" onclick="window._pressPin('9')"><div class="pc-num">9</div><div class="pc-letters">WXYZ</div></div>
     <div class="pc-key pc-key-action" style="visibility:hidden"></div>
     <div class="pc-key" onclick="window._pressPin('0')"><div class="pc-num">0</div><div class="pc-letters"></div></div>
-    <div class="pc-key pc-key-action" onclick="window._backspacePin()">⌫</div>
+    <button type="button" class="pc-key pc-key-action" onclick="window._backspacePin()" aria-label="Hapus digit">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 5H9l-7 7 7 7h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/>
+        <line x1="17" y1="9.5" x2="12" y2="14.5"/>
+        <line x1="12" y1="9.5" x2="17" y2="14.5"/>
+      </svg>
+    </button>
   </div>
 </div>
 

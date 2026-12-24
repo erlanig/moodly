@@ -127,9 +127,8 @@ function ensureMapInitialized() {
       attributionControl: false
     }).setView([center.lat, center.lon], 13);
 
-    window.L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      maxZoom: 19,
-      subdomains: 'abcd'
+    window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19
     }).addTo(mapInstance);
 
     markersLayer = window.L.layerGroup().addTo(mapInstance);

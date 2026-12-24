@@ -2425,11 +2425,22 @@ html, body {
   letter-spacing: 2px; text-transform: uppercase; margin-top: 2px;
 }
 .pc-key-action {
-  background: transparent; border: none; box-shadow: none;
-  font-size: 14px; font-weight: 600; color: #ff2d55;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #1c1c1e;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.14s ease, transform 0.12s ease, color 0.14s ease;
 }
 .pc-key-action:active {
-  background: transparent; transform: scale(0.92);
+  background: rgba(0, 0, 0, 0.06);
+  color: #ff2d55;
+  transform: scale(0.92);
 }
 
 /* ════════════════════════════════════════
