@@ -26,6 +26,9 @@ import { initWeather } from './weather.js';
 import { initGratitude } from './gratitude.js';
 import { initWrapped } from './wrapped.js';
 import { initLopi } from './lopi.js';
+import { initFinance } from './finance.js';
+import { initFocus } from './focus.js';
+import { initSpin } from './spin.js';
 
 /* ════════════════
    GLOBAL STATE
@@ -76,6 +79,9 @@ async function boot() {
   initGratitude();
   initWrapped(() => entries);
   initLopi();
+  initFinance();
+  initFocus();
+  initSpin();
 
   // Build static UI
   buildCheckinUI();

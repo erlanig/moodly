@@ -144,7 +144,41 @@
       <div class="pos-title">Monthly Wrapped</div>
       <div class="pos-sub">Rangkuman bulanan 9:16</div>
     </button>
+
+    <button type="button" id="finance-home-btn" class="pos-card" onclick="window._openFinanceModal()">
+      <div class="pos-card-top">
+        <div class="pos-ic" aria-hidden="true">
+          <img src="img/3d/3d-wallet.png" alt="" width="24" height="24" class="pos-3d-ic">
+        </div>
+      </div>
+      <div class="pos-title">Keuangan</div>
+      <div class="pos-sub">Catat masuk &amp; keluar</div>
+    </button>
+
+    <button type="button" id="focus-home-btn" class="pos-card" onclick="window._openFocusModal()">
+      <div class="pos-card-top">
+        <div class="pos-ic" aria-hidden="true">
+          <img src="img/3d/3d-timer.png" alt="" width="24" height="24" class="pos-3d-ic">
+        </div>
+      </div>
+      <div class="pos-title">Fokus &amp; Timer</div>
+      <div class="pos-sub">Timer Pomodoro &amp; suara tenang</div>
+    </button>
   </div>
+
+  <!-- Spin Makanan & Tempat Terdekat Banner -->
+  <button type="button" class="spin-home-bar" onclick="window._openSpinModal()">
+    <div class="spin-home-left">
+      <div class="pos-ic" aria-hidden="true">
+        <img src="img/3d/3d-food.png" alt="" width="24" height="24" class="pos-3d-ic">
+      </div>
+      <div>
+        <div class="pos-title">Spin Makanan &amp; Tempat</div>
+        <div class="pos-sub">Pilih acak kuliner &amp; kafe sekitar lokasimu (maks. 15 km)</div>
+      </div>
+    </div>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8e8e93" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
 
   <!-- Statistics Row -->
   <div class="stats">
@@ -219,10 +253,20 @@
     <button class="cta" id="btn1" disabled onclick="window._goStep(2)">Lanjut →</button>
   </div>
 
-  <!-- Step 2: Cause -->
+  <!-- Step 2: Cause & Activities -->
   <div class="step" id="st2">
     <div class="step-hint">Bisa pilih lebih dari satu</div>
     <div class="cause-grid" id="cause-grid"></div>
+
+    <div class="ci-act-section">
+      <div class="ci-act-hd">
+        <img src="img/3d/3d-sport.png" alt="" width="18" height="18" class="ci-act-ic">
+        <span>Aktivitas &amp; Olahraga Hari Ini</span>
+        <span class="ci-photo-opt">(Opsional)</span>
+      </div>
+      <div class="act-grid" id="activity-grid"></div>
+    </div>
+
     <button class="cta" onclick="window._goStep(3)">Lanjut →</button>
     <button class="cta out" onclick="window._goStep(1)">← Kembali</button>
   </div>
@@ -758,6 +802,57 @@
       </button>
     </div>
     <div id="lopi-modal-body" class="wx-modal-body"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ FINANCE MODAL (PEMASUKAN & PENGELUARAN) ═══════════════ -->
+<div id="finance-modal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="fin-modal-title" onclick="if(event.target===this)window._closeFinanceModal()">
+  <div class="modal-sheet grat-sheet">
+    <div class="sh-handle"></div>
+    <div class="wx-sheet-hd">
+      <div>
+        <h2 class="wx-sheet-title" id="fin-modal-title">Catatan Keuangan</h2>
+        <div class="wx-sheet-sub">Pemasukan &amp; Pengeluaran Bulanan</div>
+      </div>
+      <button type="button" class="wx-icon-btn" aria-label="Tutup" onclick="window._closeFinanceModal()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="fin-modal-body" class="wx-modal-body"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ FOCUS & PRODUCTIVITY MODAL ═══════════════ -->
+<div id="focus-modal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="foc-modal-title" onclick="if(event.target===this)window._closeFocusModal()">
+  <div class="modal-sheet grat-sheet">
+    <div class="sh-handle"></div>
+    <div class="wx-sheet-hd">
+      <div>
+        <h2 class="wx-sheet-title" id="foc-modal-title">Fokus &amp; Produktivitas</h2>
+        <div class="wx-sheet-sub">Timer Pomodoro &amp; Suara Tenang</div>
+      </div>
+      <button type="button" class="wx-icon-btn" aria-label="Tutup" onclick="window._closeFocusModal()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="focus-modal-body" class="wx-modal-body"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ SPIN FOOD & PLACES MODAL (MAX 15KM) ═══════════════ -->
+<div id="spin-modal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="spin-modal-title" onclick="if(event.target===this)window._closeSpinModal()">
+  <div class="modal-sheet grat-sheet">
+    <div class="sh-handle"></div>
+    <div class="wx-sheet-hd">
+      <div>
+        <h2 class="wx-sheet-title" id="spin-modal-title">Spin Makanan &amp; Tempat</h2>
+        <div class="wx-sheet-sub">Rekomendasi acak sekitar lokasimu</div>
+      </div>
+      <button type="button" class="wx-icon-btn" aria-label="Tutup" onclick="window._closeSpinModal()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="spin-modal-body" class="wx-modal-body"></div>
   </div>
 </div>
 

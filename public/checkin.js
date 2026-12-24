@@ -30,6 +30,11 @@ export const CAUSES = [
   {svg:'<circle cx="12" cy="12" r="10" stroke="#ff2d55" stroke-width="1.8"/><path d="M12 16v-4M12 8h.01" stroke="#ff2d55" stroke-width="2" stroke-linecap="round"/>',n:'Ga tau'},
 ];
 
+export const ACTIVITIES = [
+  'Olahraga', 'Jalan Santai', 'Minum Cukup', 'Tidur Nyenyak',
+  'Ibadah', 'Produktif', 'Me Time', 'Membaca', 'Masak', 'Nongkrong'
+];
+
 export const INTENSITY_PRESETS = {
   positive: {
     title: 'Energi Perasaanmu',
@@ -110,7 +115,7 @@ export const INTENSITIES = INTENSITY_PRESETS.difficult.options;
 /* ════════════════
    STATE
 ════════════════ */
-let cur = { mood: null, causes: [], intensity: null };
+let cur = { mood: null, causes: [], activities: [], intensity: null };
 let onSubmitCallback = null;
 
 const CI_TITLES = ['','Mood kamu sekarang?','Apa yang paling ngaruh?','Seberapa intens?'];
@@ -194,6 +199,25 @@ export function buildCheckinUI() {
     };
     cg.appendChild(el);
   });
+
+  /* activities & sports grid */
+  const ag = document.getElementById('activity-grid');
+  if (ag) {
+    ag.innerHTML = '';
+    ACTIVITIES.forEach(act => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'act-chip';
+      btn.textContent = act;
+      btn.onclick = () => {
+        btn.classList.toggle('sel');
+        if (!cur.activities) cur.activities = [];
+        if (btn.classList.contains('sel')) cur.activities.push(act);
+        else cur.activities = cur.activities.filter(x => x !== act);
+      };
+      ag.appendChild(btn);
+    });
+  }
 
   /* intensity */
   renderIntensityOptions();
@@ -312,8 +336,8 @@ export function renderPhotoPreview() {
 
 export function startCheckin(callback) {
   onSubmitCallback = callback;
-  cur = { mood: null, causes: [], intensity: null, photos: [] };
-  document.querySelectorAll('.mood-btn,.cause-btn,.int-btn').forEach(x => x.classList.remove('sel'));
+  cur = { mood: null, causes: [], activities: [], intensity: null, photos: [] };
+  document.querySelectorAll('.mood-btn,.cause-btn,.act-chip,.int-btn').forEach(x => x.classList.remove('sel'));
   document.getElementById('btn1').disabled = true;
   document.getElementById('btn3').disabled = true;
   renderPhotoPreview();
@@ -383,6 +407,7 @@ export async function submitCheckin(entries) {
     ts: new Date().toISOString(),
     mood: cur.mood,
     causes: [...cur.causes],
+    activities: [...(cur.activities || [])],
     intensity: cur.intensity,
     photos: [...(cur.photos || [])],
   };
