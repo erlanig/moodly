@@ -29,6 +29,7 @@ import { initLopi } from './lopi.js';
 import { initFinance } from './finance.js';
 import { initFocus } from './focus.js';
 import { initSpin } from './spin.js';
+import { initPlaces } from './places.js';
 
 /* ════════════════
    GLOBAL STATE
@@ -82,6 +83,7 @@ async function boot() {
   initFinance();
   initFocus();
   initSpin();
+  initPlaces();
 
   // Build static UI
   buildCheckinUI();

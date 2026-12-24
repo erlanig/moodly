@@ -20,6 +20,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -164,21 +166,27 @@
       <div class="pos-title">Fokus &amp; Timer</div>
       <div class="pos-sub">Timer Pomodoro &amp; suara tenang</div>
     </button>
-  </div>
 
-  <!-- Spin Makanan & Tempat Terdekat Banner -->
-  <button type="button" class="spin-home-bar" onclick="window._openSpinModal()">
-    <div class="spin-home-left">
-      <div class="pos-ic" aria-hidden="true">
-        <img src="img/3d/3d-food.png" alt="" width="24" height="24" class="pos-3d-ic">
+    <button type="button" class="pos-card" onclick="window._openSpinModal()">
+      <div class="pos-card-top">
+        <div class="pos-ic" aria-hidden="true">
+          <img src="img/3d/3d-food.png" alt="" width="24" height="24" class="pos-3d-ic">
+        </div>
       </div>
-      <div>
-        <div class="pos-title">Spin Makanan &amp; Aktivitas</div>
-        <div class="pos-sub">Acak ide makan, kafe &amp; jajan, atau aktivitas hari ini</div>
+      <div class="pos-title">Spin Pilihan</div>
+      <div class="pos-sub">Acak makan, jajan &amp; aktivitas</div>
+    </button>
+
+    <button type="button" id="places-home-btn" class="pos-card" onclick="window._openPlacesModal()">
+      <div class="pos-card-top">
+        <div class="pos-ic" aria-hidden="true">
+          <img src="img/3d/3d-map.png" alt="" width="24" height="24" class="pos-3d-ic">
+        </div>
       </div>
-    </div>
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8e8e93" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-  </button>
+      <div class="pos-title">Peta Kenangan</div>
+      <div class="pos-sub">Tandai tempat &amp; foto di peta</div>
+    </button>
+  </div>
 
   <!-- Statistics Row -->
   <div class="stats">
@@ -853,6 +861,32 @@
       </button>
     </div>
     <div id="spin-modal-body" class="wx-modal-body"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ PETA KENANGAN MODAL (PHOTO MAP) ═══════════════ -->
+<div id="places-modal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="places-modal-title" onclick="if(event.target===this)window._closePlacesModal()">
+  <div class="modal-sheet grat-sheet" style="max-height:90dvh">
+    <div class="sh-handle"></div>
+    <div class="wx-sheet-hd">
+      <div>
+        <h2 class="wx-sheet-title" id="places-modal-title">Peta Kenangan</h2>
+        <div class="wx-sheet-sub">Tandai tempat dikunjungi beserta fotonya</div>
+      </div>
+      <button type="button" class="wx-icon-btn" aria-label="Tutup" onclick="window._closePlacesModal()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="wx-modal-body">
+      <div id="places-leaflet-map" class="pm-map-box"></div>
+      <div id="places-form-wrap" style="margin-bottom:14px"></div>
+      <div class="grat-list-hd">
+        <span>Tempat yang Ditandai</span>
+        <span class="grat-count" id="places-count-lbl">0 tempat</span>
+      </div>
+      <div id="places-list-wrap" class="grat-list"></div>
+    </div>
   </div>
 </div>
 
